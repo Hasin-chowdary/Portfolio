@@ -172,13 +172,6 @@ export const certifications: Certification[] = [
     proof: [cert("/certificates/oracle-agentic-ai-foundations.jpg", "Oracle Certified Foundations Associate, December 7, 2026")],
   },
   {
-    name: "Complete Data Science, Machine Learning, DL, NLP Bootcamp",
-    issuer: "Krish Naik · Udemy · 101.5 hours",
-    date: "Aug 2026",
-    proof: [cert("/certificates/krish-naik-bootcamp.jpg", "Udemy certificate of completion, August 11, 2026")],
-    verifyUrl: "https://ude.my/UC-b3bf039e-ba58-462e-b12d-dee3fa2e4436",
-  },
-  {
     name: "Intro to Machine Learning",
     issuer: "Kaggle",
     date: "Nov 2026",
@@ -192,6 +185,12 @@ export const certifications: Certification[] = [
       cert("/certificates/infosys-machine-learning.jpg", "Introduction to Machine Learning, completed December 28, 2025"),
       cert("/certificates/infosys-deep-learning.jpg", "Introduction to Deep Learning, completed January 22, 2026"),
     ],
+  },
+  {
+    name: "Complete Data Science, Machine Learning, DL, NLP Bootcamp",
+    issuer: "Krish Naik · Udemy · 101.5 hours",
+    date: "Aug 2026",
+    proof: [],
   },
 ];
 

@@ -22,12 +22,14 @@ export function EducationCertifications() {
                       {c.issuer} · <span className="whitespace-nowrap">{c.date}</span>
                     </p>
                     <div className="mt-3 flex flex-wrap gap-2">
-                      <PhotoGallery
-                        photos={c.proof}
-                        title={c.name}
-                        compact
-                        label={c.proof.length > 1 ? `View certificates (${c.proof.length})` : "View certificate"}
-                      />
+                      {c.proof.length > 0 && (
+                        <PhotoGallery
+                          photos={c.proof}
+                          title={c.name}
+                          compact
+                          label={c.proof.length > 1 ? `View certificates (${c.proof.length})` : "View certificate"}
+                        />
+                      )}
                       {c.verifyUrl && (
                         <a
                           href={c.verifyUrl}
