@@ -1,0 +1,97 @@
+/*
+  VOICE   calm, precise, engineer-to-engineer; let the work speak
+  IDEA    an atlas plate: a dark survey map of a city's road graph
+  PICTURE a live road-network graph with traffic pulses (the flagship project)
+  COLOUR  deep-sea ink ground, sky-blue signal, one sharp pink accent
+  TYPE    Hanken Grotesk, light and very large for the name, regular for text
+*/
+@import "tailwindcss";
+
+@theme {
+  --color-ink-950: #04111f;
+  --color-ink-900: #071a2d;
+  --color-ink-850: #0a2138;
+  --color-ink-800: #0d2944;
+  --color-ink-700: #143656;
+  --color-line: rgb(143 211 255 / 0.12);
+  --color-sky: #8fd3ff;
+  --color-sky-deep: #4fb3f0;
+  --color-signal: #ff5c8a;
+  --color-mist: #c4d5e6;
+  --color-fog: #8aa3bb;
+
+  --font-sans: var(--font-hanken), "Hanken Grotesk", ui-sans-serif, system-ui, sans-serif;
+
+  --animate-dash: dash 6s linear infinite;
+  --animate-fade-up: fade-up 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+
+  @keyframes dash {
+    to { stroke-dashoffset: -120; }
+  }
+  --animate-trace: trace 9s linear infinite;
+  --animate-pad: pad 4s ease-in-out infinite;
+
+  @keyframes trace {
+    from { stroke-dashoffset: 100; }
+    to { stroke-dashoffset: 0; }
+  }
+  @keyframes pad {
+    0%, 100% { stroke: rgb(143 211 255 / 0.35); }
+    50% { stroke: rgb(143 211 255 / 0.9); }
+  }
+  @keyframes fade-up {
+    from { opacity: 0; transform: translateY(14px); }
+    to { opacity: 1; transform: none; }
+  }
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+    scroll-behavior: smooth;
+    scroll-padding-top: 80px;
+    background: var(--color-ink-900);
+  }
+  body {
+    @apply font-sans text-mist antialiased;
+    overflow-x: clip;
+    font-size: 16.5px;
+    line-height: 1.6;
+  }
+  h1, h2, h3 { text-wrap: balance; color: white; }
+  ::selection { background: rgb(143 211 255 / 0.3); color: white; }
+  :focus-visible { outline: 2px solid var(--color-sky); outline-offset: 3px; border-radius: 6px; }
+}
+
+@layer components {
+  .container-page { @apply mx-auto w-full max-w-[1200px] px-5 sm:px-8; }
+  .band { @apply py-14 sm:py-[72px]; }
+  .chip {
+    @apply inline-flex items-center rounded-full border border-line bg-ink-850/70 px-3 py-1 text-[13px] text-mist;
+  }
+  .panel {
+    @apply rounded-2xl border border-line bg-ink-850/60;
+  }
+  /* site-wide dot matrix, fading toward the centre where text sits */
+  .dot-matrix {
+    background-image: radial-gradient(rgb(143 211 255 / 0.11) 1px, transparent 1.2px);
+    background-size: 28px 28px;
+    mask-image: linear-gradient(90deg, black, rgb(0 0 0 / 0.25) 22%, rgb(0 0 0 / 0.25) 78%, black);
+  }
+  /* faint survey grid used behind the hero and section bands */
+  .survey-grid {
+    background-image:
+      linear-gradient(to right, rgb(143 211 255 / 0.05) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(143 211 255 / 0.05) 1px, transparent 1px);
+    background-size: 56px 56px;
+  }
+}
+
+.reveal { opacity: 0; transform: translateY(14px); transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1); }
+.reveal.is-visible { opacity: 1; transform: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .reveal { opacity: 1; transform: none; }
+}
