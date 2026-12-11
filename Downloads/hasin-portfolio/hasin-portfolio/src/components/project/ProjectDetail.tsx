@@ -5,12 +5,13 @@ import { ProjectThumbnail } from "../thumbnails/ProjectThumbnail";
 import { TagList } from "../ui/Tag";
 import { ProjectLinks } from "./ProjectCard";
 import { LinkButton } from "../ui/LinkButton";
+import { ScreenshotCarousel } from "./ScreenshotCarousel";
 
 export function ProjectDetail({ project }: { project: Project }) {
   const idx = projects.findIndex((p) => p.slug === project.slug);
   const next = projects.length > 1 ? projects[(idx + 1) % projects.length] : null;
   const shots = project.screenshots ?? [];
-  const [cover, ...moreShots] = shots;
+  const cover = shots[0];
   const built = project.details.filter((d) => d.trim());
 
   return (
@@ -55,20 +56,7 @@ export function ProjectDetail({ project }: { project: Project }) {
         )}
 
         {cover ? (
-          <figure className="mt-12">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src={cover.src}
-              srcSet={cover.srcSet}
-              sizes="(min-width: 1280px) 1216px, 100vw"
-              alt={cover.alt || cover.caption}
-              width={1600}
-              height={900}
-              fetchPriority="high"
-              className="aspect-[16/9] w-full rounded-2xl border border-line bg-ink-950 object-cover"
-            />
-            {cover.caption && <figcaption className="mt-3 text-[13px] text-fog">{cover.caption}</figcaption>}
-          </figure>
+          <ScreenshotCarousel shots={shots} title={project.shortTitle} />
         ) : (
           <>
             <ProjectThumbnail
@@ -134,32 +122,6 @@ export function ProjectDetail({ project }: { project: Project }) {
           </aside>
         </div>
 
-        {moreShots.length > 0 && (
-          <section className="mt-16" aria-labelledby="screens">
-            <h2 id="screens" className="text-2xl font-light">Screenshots</h2>
-            <ul className="mt-6 grid gap-6 md:grid-cols-2">
-              {moreShots.map((s) => (
-                <li key={s.src}>
-                  <figure>
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img
-                      src={s.src}
-                      srcSet={s.srcSet}
-                      sizes="(min-width: 640px) 50vw, 100vw"
-                      alt={s.alt || s.caption}
-                      width={1600}
-                      height={900}
-                      loading="lazy"
-                      decoding="async"
-                      className="aspect-[16/9] w-full rounded-xl border border-line bg-ink-950 object-cover"
-                    />
-                    {s.caption && <figcaption className="mt-2 text-[13.5px] leading-snug text-fog">{s.caption}</figcaption>}
-                  </figure>
-                </li>
-              ))}
-            </ul>
-          </section>
-        )}
 
         {next && (
         <Link
