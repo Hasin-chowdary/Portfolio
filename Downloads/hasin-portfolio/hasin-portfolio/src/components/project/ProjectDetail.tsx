@@ -11,6 +11,7 @@ export function ProjectDetail({ project }: { project: Project }) {
   const next = projects.length > 1 ? projects[(idx + 1) % projects.length] : null;
   const shots = project.screenshots ?? [];
   const [cover, ...moreShots] = shots;
+  const built = project.details.filter((d) => d.trim());
 
   return (
     <article className="pt-24 pb-20 sm:pt-28">
@@ -33,6 +34,25 @@ export function ProjectDetail({ project }: { project: Project }) {
           </div>
           {project.linkNote && <p className="mt-3 text-sm text-fog">{project.linkNote}</p>}
         </header>
+
+        {project.caseStudy && project.caseStudy.length > 0 && (
+          <div className="mt-12 space-y-12">
+            {project.caseStudy.map((c, i) => (
+              <section key={i} aria-labelledby={`case-${i}`} className={c.image ? "grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-12" : "max-w-3xl"}>
+                <div>
+                  <h2 id={`case-${i}`} className="text-2xl font-light">
+                    {c.heading}
+                  </h2>
+                  <CaseBody text={c.body} />
+                </div>
+                {c.image && (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img src={c.image} alt={c.imageAlt || ""} loading="lazy" decoding="async" className="w-full rounded-2xl border border-line bg-ink-950" />
+                )}
+              </section>
+            ))}
+          </div>
+        )}
 
         {cover ? (
           <figure className="mt-12">
@@ -72,25 +92,6 @@ export function ProjectDetail({ project }: { project: Project }) {
         </dl>
         )}
 
-        {project.caseStudy && project.caseStudy.length > 0 && (
-          <div className="mt-16 space-y-12">
-            {project.caseStudy.map((c, i) => (
-              <section key={i} aria-labelledby={`case-${i}`} className={c.image ? "grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-12" : "max-w-3xl"}>
-                <div>
-                  <h2 id={`case-${i}`} className="text-2xl font-light">
-                    {c.heading}
-                  </h2>
-                  <CaseBody text={c.body} />
-                </div>
-                {c.image && (
-                  // eslint-disable-next-line @next/next/no-img-element
-                  <img src={c.image} alt={c.imageAlt || ""} loading="lazy" decoding="async" className="w-full rounded-2xl border border-line bg-ink-950" />
-                )}
-              </section>
-            ))}
-          </div>
-        )}
-
         {project.pipeline && (
           <section className="mt-16" aria-labelledby="pipeline">
             <h2 id="pipeline" className="text-2xl font-light">How it fits together</h2>
@@ -112,10 +113,11 @@ export function ProjectDetail({ project }: { project: Project }) {
         )}
 
         <div className="mt-16 grid gap-12 lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)]">
+          {built.length > 0 && (
           <section aria-labelledby="built">
             <h2 id="built" className="text-2xl font-light">What I built</h2>
             <ul className="mt-6 space-y-4">
-              {project.details.filter((d) => d.trim()).map((d) => (
+              {built.map((d) => (
                 <li key={d} className="flex gap-3 text-[16.5px] leading-relaxed text-mist">
                   <Check className="mt-1 size-4 shrink-0 text-sky" aria-hidden="true" />
                   {d}
@@ -123,7 +125,8 @@ export function ProjectDetail({ project }: { project: Project }) {
               ))}
             </ul>
           </section>
-          <aside aria-labelledby="stack">
+          )}
+          <aside aria-labelledby="stack" className={built.length > 0 ? "" : "lg:col-span-2"}>
             <div className="panel p-6">
               <h2 id="stack" className="text-lg font-medium">Tech stack</h2>
               <TagList items={project.tech} className="mt-4" />

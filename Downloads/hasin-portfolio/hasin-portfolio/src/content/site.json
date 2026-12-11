@@ -238,15 +238,7 @@
                 "label": "models benchmarked"
               }
             ],
-            "details": [
-              "Developed a self-collecting traffic data pipeline to address the lack of a pre-existing traffic dataset for the city.",
-              "Collected 23 days of live traffic data while staying within a 2,500 requests/day API budget.",
-              "Implemented bearing-constrained map matching, achieving 75% coverage with a 3.0 m offset.",
-              "Benchmarked 11 classical and deep learning models, including LSTM, GRU, GCN, GAT, STGCN and DCRNN, on held-out days.",
-              "Deployed an LSTM model achieving 2.70 km/h MAE across 15–60 minute prediction horizons.",
-              "Integrated the forecasts into a Dijkstra-based routing engine for predictive route planning.",
-              "Built a FastAPI and Leaflet dashboard for live congestion monitoring, traffic forecasts and turn-by-turn routing."
-            ],
+            "details": [],
             "pipeline": [
               {
                 "step": "Collect",
@@ -324,8 +316,8 @@
                 "imageAlt": ""
               },
               {
-                "heading": "Our solution",
-                "body": "An end-to-end traffic forecasting and predictive routing platform covering 16,242 road segments across about 7,200 km². Because no suitable dataset existed, we built our own collection pipeline first.\n\n- Own dataset: 23 days of live traffic observations, collected within a 2,500 requests/day API budget.\n- Road mapping: bearing-constrained map matching links observations to road segments, with 75% coverage at a 3.0 m offset.\n- Forecasting: 11 classical and deep learning models compared; the LSTM reaches 2.70 km/h MAE across 15–60 minute horizons.\n- Forecast-aware routing: a Dijkstra-based engine plans routes on predicted traffic, not only current traffic.\n- Dashboard: a FastAPI and Leaflet interface for network-wide congestion, forecasts, road-level detail and turn-by-turn routes.\n\nThe platform moves from showing congestion as it is now to anticipating it, and uses that to support better route decisions.",
+                "heading": "My solution",
+                "body": "An end-to-end traffic forecasting and predictive routing platform covering 16,242 road segments across about 7,200 km². Because no suitable dataset existed, I built my own collection pipeline first.\n\n- Own dataset: a self-collecting pipeline gathered 23 days of live traffic observations within a 2,500 requests/day API budget.\n- Road mapping: bearing-constrained map matching links observations to road segments, with 75% coverage at a 3.0 m offset.\n- Model benchmarking: 11 classical and deep learning models, including LSTM, GRU, GCN, GAT, STGCN and DCRNN, compared on held-out days.\n- Forecasting: the deployed LSTM model reaches 2.70 km/h MAE across 15–60 minute horizons.\n- Forecast-aware routing: forecasts feed a Dijkstra-based routing engine, so routes are planned on predicted traffic, not only current traffic.\n- Dashboard: a FastAPI and Leaflet interface for live congestion monitoring, traffic forecasts, road-level detail and turn-by-turn routing.\n\nThe platform moves from showing congestion as it is now to anticipating it, and uses that to support better route decisions.",
                 "image": "",
                 "imageAlt": ""
               },
