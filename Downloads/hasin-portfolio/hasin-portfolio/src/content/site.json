@@ -328,29 +328,104 @@
             "linkNote": "Self-hosted via Cloudflare Tunnel, so there's no permanent public demo URL.",
             "screenshots": [
               {
+                "src": "/projects/traffic/portal/01-home.jpg",
+                "alt": "Home page: overall traffic level, congested and severe road counts, and a map of where traffic is slow",
+                "caption": "Home: city-wide traffic level, congestion counts and a map of slow roads, with trip planning and important alerts beside it"
+              },
+              {
+                "src": "/projects/traffic/portal/02-home-congested-roads.jpg",
+                "alt": "Home page lower section listing road closure alerts and the five most congested roads with their speeds",
+                "caption": "Home: reported road closures and the most congested roads right now, with live speeds"
+              },
+              {
+                "src": "/projects/traffic/portal/03-live-traffic.jpg",
+                "alt": "Live Traffic map of Hyderabad with road search, area filters, forecast horizon buttons and a list of the slowest main roads",
+                "caption": "Live Traffic: searchable road map with area filters, +15 to +60 min forecast views and the slowest main roads"
+              },
+              {
+                "src": "/projects/traffic/portal/04-live-traffic-details.jpg",
+                "alt": "Live Traffic forecast status and advanced details, including road coverage and roads unusually slow for the time of day",
+                "caption": "Live Traffic details: forecast status, road coverage, and roads unusually slow for this time of day"
+              },
+              {
+                "src": "/projects/traffic/portal/05-plan-route.jpg",
+                "alt": "Plan Your Route form with start, destination, vehicle choice and sliders weighting travel time, fuel and CO2",
+                "caption": "Plan Your Route: choose a vehicle, plan on current or expected traffic, and weight time, fuel and CO₂ for the balanced route"
+              },
+              {
+                "src": "/projects/traffic/portal/06-route-options.jpg",
+                "alt": "Route results from Gachibowli to JNTU comparing fastest, shortest and alternative routes on the map",
+                "caption": "Route options: fastest, shortest and alternatives compared on time, distance and estimated fuel and CO₂, with turn-by-turn directions"
+              },
+              {
+                "src": "/projects/traffic/portal/07-sustainability.jpg",
+                "alt": "Sustainability page with vehicle type buttons, insights and estimated fuel and CO2 for a typical trip",
+                "caption": "Sustainability: estimated fuel and CO₂ for a typical trip, and the estimated savings from eco-friendly routes"
+              },
+              {
+                "src": "/projects/traffic/portal/08-route-emissions.jpg",
+                "alt": "Route emissions comparison bars and a map of emission hotspot roads for a petrol car",
+                "caption": "Route emissions compared for one trip, and the roads where slow traffic makes each kilometre most polluting (estimates)"
+              },
+              {
+                "src": "/projects/traffic/portal/09-vehicle-comparison.jpg",
+                "alt": "Bar chart comparing estimated CO2 for the same 10 km trip across six vehicle types",
+                "caption": "Estimated CO₂ for the same 10 km trip by vehicle type: petrol, diesel, motorcycle, bus, truck and electric car"
+              },
+              {
+                "src": "/projects/traffic/portal/10-traffic-alerts.jpg",
+                "alt": "Traffic Alerts page with counts by severity, filters, a list of active alerts and their locations on a map",
+                "caption": "Traffic Alerts: active alerts by severity, with filters, and their locations on the map"
+              },
+              {
+                "src": "/projects/traffic/portal/11-ai-assistant.jpg",
+                "alt": "AI Traffic Assistant answering where traffic is worst, with a table of congested roads and a map",
+                "caption": "AI Traffic Assistant: Gemini words the answer, while the figures, table and map come from the platform's data"
+              },
+              {
+                "src": "/projects/traffic/portal/12-admin-operations.jpg",
+                "alt": "Admin dashboard Operations tab with worker status, uptime, traffic polls, provider requests, system health and scheduled jobs",
+                "caption": "Admin portal, Operations: worker status, uptime, API usage, system health and scheduled jobs"
+              },
+              {
+                "src": "/projects/traffic/portal/13-admin-forecast-model.jpg",
+                "alt": "Admin operations panels showing traffic provider usage, forecast model status by horizon, recent job runs and outages",
+                "caption": "Admin portal, Operations: provider usage against budget, forecast model status by horizon, job runs and outages"
+              },
+              {
+                "src": "/projects/traffic/portal/14-admin-alerts.jpg",
+                "alt": "Admin Alert Management tab with open alert counts and alert history with a Resolve action",
+                "caption": "Admin portal, Alert Management: full alert history with source, repeats and a manual Resolve action"
+              },
+              {
+                "src": "/projects/traffic/portal/15-admin-model-monitoring.jpg",
+                "alt": "Admin Model Monitoring tab with the production LSTM model, forecast status, API errors, forecast error by horizon and data drift",
+                "caption": "Admin portal, Model Monitoring: production model, forecast accuracy by horizon and Evidently data drift"
+              },
+              {
                 "src": "/projects/traffic/network-overview.jpg",
                 "alt": "Hyderabad Traffic Intelligence dashboard showing live congestion colours across the city road network inside the ORR",
-                "caption": "Live network view: 14,436 segments colour-coded by speed, with network stats beside the map"
+                "caption": "Initial phase of development: Live network view: 14,436 segments colour-coded by speed, with network stats beside the map"
               },
               {
                 "src": "/projects/traffic/route-planner.jpg",
                 "alt": "Route from HITEC City to Charminar drawn on the map with turn-by-turn directions",
-                "caption": "Route planner: HITEC City to Charminar with travel time, delay vs free flow and turn-by-turn directions"
+                "caption": "Initial phase of development: Route planner: HITEC City to Charminar with travel time, delay vs free flow and turn-by-turn directions"
               },
               {
                 "src": "/projects/traffic/map-layers.jpg",
                 "alt": "Map layer controls with area options GHMC core, Inside ORR and Full HMDA, plus speed legend",
-                "caption": "Map layers: switch between GHMC core, inside ORR and full HMDA, with the congestion legend"
+                "caption": "Initial phase of development: Map layers: switch between GHMC core, inside ORR and full HMDA, with the congestion legend"
               },
               {
                 "src": "/projects/traffic/forecast-horizons.jpg",
                 "alt": "Forecast horizon selector from Now to +60 minutes and a list of the worst roads right now",
-                "caption": "Forecast horizons from now to +60 min, and the worst roads ranked by share of free-flow speed"
+                "caption": "Initial phase of development: Forecast horizons from now to +60 min, and the worst roads ranked by share of free-flow speed"
               },
               {
                 "src": "/projects/traffic/road-details.jpg",
                 "alt": "Zoomed map with popups showing a road's current speed against its free-flow speed",
-                "caption": "Per-road details: current speed against free-flow speed"
+                "caption": "Initial phase of development: Per-road details: current speed against free-flow speed"
               }
             ],
             "caseStudy": [
