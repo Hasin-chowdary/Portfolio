@@ -1,0 +1,28 @@
+{
+  "items": [
+    {
+      "school": "B V Raju Institute of Technology",
+      "program": "B.Tech, Data Science",
+      "period": "2024 – 2028",
+      "location": "Hyderabad",
+      "score": "CGPA 8.96",
+      "current": true
+    },
+    {
+      "school": "Sri Chaitanya Junior Kalasala",
+      "program": "TSBIE, MPC",
+      "period": "2022 – 2024",
+      "location": "Hyderabad",
+      "score": "97.7%",
+      "current": false
+    },
+    {
+      "school": "Sentia The Global School",
+      "program": "CBSE",
+      "period": "2021 – 2022",
+      "location": "Hyderabad",
+      "score": "82.2%",
+      "current": false
+    }
+  ]
+}

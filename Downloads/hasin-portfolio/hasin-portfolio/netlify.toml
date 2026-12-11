@@ -1,0 +1,10 @@
+# Netlify settings (paths are relative to this folder, the site's base directory).
+[build]
+  command = "npm run build"
+  publish = "out"
+
+# Keep the private editor out of search engines.
+[[headers]]
+  for = "/admin/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
