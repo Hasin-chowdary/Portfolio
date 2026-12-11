@@ -316,7 +316,7 @@ export const sectionTypes: Record<SectionType, SectionTypeInfo> = {
             label: "Case study sections",
             itemLabel: "case study section",
             titleKey: "heading",
-            hint: "Optional write-up on the project page, for example Problem, Architecture, Data collection, Model comparison, Results, Monitoring. Only write what is true.",
+            hint: "Optional write-up on the project page, for example Problem, Solution, Key innovation, Results. Leave a blank line between paragraphs. Start a line with \"- \" to make a bullet point; words before a colon in a bullet are shown in bold. Only write what is true.",
             newItem: () => ({ heading: "", body: "", image: "", imageAlt: "" }),
             fields: [
               { kind: "text", key: "heading", label: "Heading", hint: "For example Problem statement." },

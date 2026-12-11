@@ -75,12 +75,12 @@ export function ProjectDetail({ project }: { project: Project }) {
         {project.caseStudy && project.caseStudy.length > 0 && (
           <div className="mt-16 space-y-12">
             {project.caseStudy.map((c, i) => (
-              <section key={i} aria-labelledby={`case-${i}`} className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-12">
+              <section key={i} aria-labelledby={`case-${i}`} className={c.image ? "grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-12" : "max-w-3xl"}>
                 <div>
                   <h2 id={`case-${i}`} className="text-2xl font-light">
                     {c.heading}
                   </h2>
-                  <p className="mt-4 whitespace-pre-line text-[16.5px] leading-relaxed text-mist">{c.body}</p>
+                  <CaseBody text={c.body} />
                 </div>
                 {c.image && (
                   // eslint-disable-next-line @next/next/no-img-element
@@ -172,5 +172,49 @@ export function ProjectDetail({ project }: { project: Project }) {
         )}
       </div>
     </article>
+  );
+}
+
+/**
+ * Case-study text from the editor. A blank line starts a new paragraph, and lines that start with
+ * "- " become a bullet list. In a bullet, words before the first colon are shown in bold.
+ */
+function CaseBody({ text }: { text: string }) {
+  const blocks = text.split(/\n\s*\n/).map((b) => b.trim()).filter(Boolean);
+  return (
+    <div className="mt-4 space-y-4 text-[16.5px] leading-relaxed text-mist">
+      {blocks.map((b, i) => {
+        const lines = b.split("\n");
+        if (lines.every((l) => /^\s*[-•]\s+/.test(l))) {
+          return (
+            <ul key={i} className="space-y-2.5">
+              {lines.map((l, j) => {
+                const item = l.replace(/^\s*[-•]\s+/, "");
+                const m = item.match(/^([^:]{2,48}):\s+(.+)$/);
+                return (
+                  <li key={j} className="flex gap-3">
+                    <Check className="mt-1.5 size-4 shrink-0 text-sky" aria-hidden="true" />
+                    <span>
+                      {m ? (
+                        <>
+                          <strong className="font-medium text-white">{m[1]}:</strong> {m[2]}
+                        </>
+                      ) : (
+                        item
+                      )}
+                    </span>
+                  </li>
+                );
+              })}
+            </ul>
+          );
+        }
+        return (
+          <p key={i} className="whitespace-pre-line">
+            {b}
+          </p>
+        );
+      })}
+    </div>
   );
 }
