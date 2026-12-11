@@ -1,5 +1,6 @@
 import { ArrowUpRight, BadgeCheck } from "lucide-react";
 import { PhotoGallery } from "../PhotoGallery";
+import { withSrcSet } from "@/lib/imageVariants";
 import type { CertificationsData, EducationData } from "@/lib/siteTypes";
 import { SectionHeading } from "../ui/SectionHeading";
 import { Reveal } from "../ui/Reveal";
@@ -7,10 +8,10 @@ import type { SectionShell } from "./types";
 
 export function CertificationsBlock({ shell, data }: { shell: SectionShell; data: CertificationsData }) {
   const items = (data.items ?? [])
-    .filter((c) => c.name)
+    .filter((c) => c.name && !c.hidden)
     .map((c) => ({
       ...c,
-      proof: (c.proof ?? []).filter((p) => p.src).map((p) => ({ src: p.src, caption: p.caption, alt: p.alt || `Certificate: ${p.caption}` })),
+      proof: (c.proof ?? []).filter((p) => p.src).map((p) => withSrcSet({ src: p.src, caption: p.caption, alt: p.alt || `Certificate: ${p.caption}` })),
     }));
   return (
     <div id={shell.id}>
@@ -55,7 +56,7 @@ export function CertificationsBlock({ shell, data }: { shell: SectionShell; data
 }
 
 export function EducationBlock({ shell, data }: { shell: SectionShell; data: EducationData }) {
-  const items = (data.items ?? []).filter((e) => e.school || e.program);
+  const items = (data.items ?? []).filter((e) => !e.hidden && (e.school || e.program));
   return (
     <div id={shell.id}>
       <Reveal>

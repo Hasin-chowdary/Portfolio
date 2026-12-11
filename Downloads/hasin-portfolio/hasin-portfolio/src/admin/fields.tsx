@@ -2,12 +2,12 @@
 
 import { useState, type ReactNode } from "react";
 import { ArrowDown, ArrowUp, ChevronDown, FileText, Plus, Trash2, Upload } from "lucide-react";
-import type { Field } from "./schema";
+import { isValidEmail, isValidUrl, type Field } from "./schema";
 import { previewUrl } from "./github";
 
 type Obj = Record<string, unknown>;
 
-export type Uploader = (file: File) => Promise<string>;
+export type Uploader = (file: File, kind: "pdf" | "image") => Promise<string>;
 
 /* ---------- small building blocks ---------- */
 
@@ -95,7 +95,10 @@ function FieldInput({ field: f, value, onChange, path, upload }: { field: Field;
   switch (f.kind) {
     case "text":
     case "url":
-    case "email":
+    case "email": {
+      const v = typeof value === "string" ? value : "";
+      const bad = v.trim() !== "" && ((f.kind === "url" && !isValidUrl(v)) || (f.kind === "email" && !isValidEmail(v)));
+      const errId = `${id}-err`;
       return (
         <div>
           <label htmlFor={id} className="block text-[15px] font-semibold text-slate-900">
@@ -106,13 +109,20 @@ function FieldInput({ field: f, value, onChange, path, upload }: { field: Field;
             id={id}
             type={f.kind === "text" ? "text" : f.kind}
             className={`${inputCls} mt-2`}
-            value={typeof value === "string" ? value : ""}
+            value={v}
             placeholder={"placeholder" in f ? f.placeholder : undefined}
-            aria-describedby={describedBy}
+            aria-describedby={[describedBy, bad ? errId : ""].filter(Boolean).join(" ") || undefined}
+            aria-invalid={bad || undefined}
             onChange={(e) => onChange(e.target.value)}
           />
+          {bad && (
+            <p id={errId} className="mt-1.5 text-[14px] font-medium text-red-700">
+              {f.kind === "email" ? "This doesn't look like an email address." : "Use a full web address starting with https://"}
+            </p>
+          )}
         </div>
       );
+    }
     case "textarea":
       return (
         <div>
@@ -211,7 +221,7 @@ function FileInput({
     if (!file) return;
     setState({ busy: true, msg: `Uploading ${file.name}…`, error: false });
     try {
-      const src = await upload(file);
+      const src = await upload(file, isImage ? "image" : "pdf");
       onChange(src);
       setState({ busy: false, msg: `Uploaded ${file.name}. Remember to save this section.`, error: false });
     } catch (e) {
@@ -380,6 +390,9 @@ function ObjectList({
                   <span className={`truncate text-[15px] font-semibold ${title ? "text-slate-900" : "italic text-slate-500"}`}>
                     {title || `New ${field.itemLabel}`}
                   </span>
+                  {item?.hidden === true && (
+                    <span className="shrink-0 rounded-full bg-slate-200 px-2 py-0.5 text-[12.5px] font-semibold text-slate-800">Hidden</span>
+                  )}
                 </button>
                 <RowTools
                   index={i}

@@ -18,6 +18,10 @@ export type SiteSettings = {
   resumeButtonLabel: string;
   seoTitle: string;
   seoDescription: string;
+  /** Google Search Console HTML-tag verification code (the content value only). */
+  googleSiteVerification?: string;
+  /** Google Analytics 4 measurement ID, e.g. G-XXXXXXX. Empty turns analytics off. */
+  ga4Id?: string;
 };
 
 export type HeroData = {
@@ -41,10 +45,14 @@ export type AboutData = {
 };
 
 export type SkillsData = {
-  groups: { title: string; icon: string; wide: boolean; items: string[] }[];
+  groups: { hidden?: boolean; title: string; icon: string; wide: boolean; items: string[] }[];
 };
 
 export type RawProject = {
+  /** Hidden projects stay in the editor but never appear on the site. */
+  hidden?: boolean;
+  /** Used by the filter buttons above the project cards. */
+  category?: string;
   slug: string;
   title: string;
   shortTitle: string;
@@ -59,26 +67,30 @@ export type RawProject = {
   links: { github: string; demo: string; notebooks: { label: string; url: string }[] };
   linkNote: string;
   screenshots: { src: string; alt: string; caption: string }[];
+  /** Optional write-up blocks on the project page, e.g. Problem, Architecture, Results. */
+  caseStudy?: { heading: string; body: string; image?: string; imageAlt?: string }[];
+  /** Optional recorded walkthrough (YouTube, Loom, Drive…). */
+  videoUrl?: string;
 };
 
 export type ProjectsData = { items: RawProject[] };
 
 export type AchievementsData = {
-  items: { title: string; body: string; kind: string; photos: Photo[]; linkKey: string }[];
+  items: { hidden?: boolean; title: string; body: string; kind: string; photos: Photo[]; linkKey: string }[];
 };
 
 export type CertificationsData = {
-  items: { name: string; issuer: string; date: string; proof: Photo[]; verifyUrl: string }[];
+  items: { hidden?: boolean; name: string; issuer: string; date: string; proof: Photo[]; verifyUrl: string }[];
 };
 
 export type EducationData = {
-  items: { school: string; program: string; period: string; location: string; score: string; current: boolean }[];
+  items: { hidden?: boolean; school: string; program: string; period: string; location: string; score: string; current: boolean }[];
 };
 
 export type ContactData = { showForm: boolean; linkedinDisplayName: string; resumeRowText: string };
 
 export type CustomData = {
-  items: { title: string; subtitle: string; body: string; image: string; linkUrl: string; linkLabel: string }[];
+  items: { hidden?: boolean; title: string; subtitle: string; body: string; image: string; linkUrl: string; linkLabel: string }[];
 };
 
 type Base<T extends string, D> = {

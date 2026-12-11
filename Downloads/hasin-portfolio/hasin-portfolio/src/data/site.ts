@@ -27,7 +27,12 @@ export const settings: SiteSettings = {
   resumeButtonLabel: s(site.settings?.resumeButtonLabel) || "Resume",
   seoTitle: s(site.settings?.seoTitle),
   seoDescription: s(site.settings?.seoDescription),
+  googleSiteVerification: s(site.settings?.googleSiteVerification).trim(),
+  ga4Id: /^G-[A-Z0-9]+$/i.test(s(site.settings?.ga4Id).trim()) ? s(site.settings?.ga4Id).trim() : "",
 };
+
+/** The public address of the site, used for canonical links, the sitemap and social cards. */
+export const SITE_URL = "https://hasin-portfolioo.netlify.app";
 
 /** Every section, in page order, including hidden ones. */
 export const allSections: Section[] = Array.isArray(site.sections) ? site.sections : [];

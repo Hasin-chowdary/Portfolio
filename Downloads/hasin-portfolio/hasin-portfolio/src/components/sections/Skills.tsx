@@ -17,7 +17,7 @@ import { SectionHeading } from "../ui/SectionHeading";
 import { Reveal } from "../ui/Reveal";
 
 export function Skills({ shell, data }: { shell: SectionShell; data: SkillsData }) {
-  const skills = (data.groups ?? []).filter((g) => g.title || g.items?.length);
+  const skills = (data.groups ?? []).filter((g) => !g.hidden && (g.title || g.items?.length));
   return (
     <section id={shell.id} className={`band border-t border-line ${shell.tinted ? "bg-ink-950/40" : ""}`}>
       <div className="container-page">

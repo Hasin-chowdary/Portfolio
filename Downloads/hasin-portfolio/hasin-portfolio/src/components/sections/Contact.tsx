@@ -39,7 +39,7 @@ export function Contact({ shell, data }: { shell: SectionShell; data: ContactDat
   const showForm = data.showForm !== false;
   return (
     <section id={shell.id} className={`band border-t border-line ${shell.tinted ? "bg-ink-950/40" : ""}`}>
-      <div className={`container-page grid gap-12 ${showForm ? "lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-16" : ""}`}>
+      <div className={`container-page grid grid-cols-1 gap-12 [&>*]:min-w-0 ${showForm ? "lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-16" : ""}`}>
         <Reveal>
           <SectionHeading kicker={shell.kicker} title={shell.title} lede={shell.lede} />
           <div className="space-y-3">

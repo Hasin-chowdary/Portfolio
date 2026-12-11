@@ -67,7 +67,7 @@ export const settingsFields: Field[] = [
     key: "resume",
     label: "Resume (PDF)",
     accept: "application/pdf",
-    hint: "Upload a new PDF to replace your resume. Visitors download it from the menu bar and the contact section.",
+    hint: "Upload a new PDF (up to 10 MB) to replace your resume, then save Site settings. Visitors download it from the menu bar and the contact section.",
   },
   { kind: "text", key: "resumeButtonLabel", label: "Resume button text", hint: "The button in the menu bar." },
   {
@@ -78,6 +78,19 @@ export const settingsFields: Field[] = [
   },
   { kind: "text", key: "seoTitle", label: "Browser tab and Google title" },
   { kind: "textarea", key: "seoDescription", label: "Google description", rows: 3, hint: "One or two sentences shown in search results." },
+  {
+    kind: "text",
+    key: "googleSiteVerification",
+    label: "Google Search Console verification code",
+    hint: "In Search Console choose the HTML tag method and paste only the long code from content=\"…\". Leave empty if you don't use it.",
+  },
+  {
+    kind: "text",
+    key: "ga4Id",
+    label: "Google Analytics 4 measurement ID",
+    placeholder: "G-XXXXXXXXXX",
+    hint: "Turns on visitor statistics. Leave empty to keep analytics off.",
+  },
 ];
 
 export type SectionTypeInfo = {
@@ -177,6 +190,7 @@ export const sectionTypes: Record<SectionType, SectionTypeInfo> = {
         titleKey: "title",
         newItem: () => ({ title: "", icon: "Code2", wide: false, items: [] }),
         fields: [
+          { kind: "toggle", key: "hidden", label: "Hide this from the website", hint: "Keeps it here as a draft. Visitors won't see it until you untick this and save." },
           { kind: "text", key: "title", label: "Group name" },
           { kind: "select", key: "icon", label: "Icon", options: skillIconOptions },
           { kind: "toggle", key: "wide", label: "Make this card twice as wide", hint: "Useful for long lists." },
@@ -217,6 +231,7 @@ export const sectionTypes: Record<SectionType, SectionTypeInfo> = {
           screenshots: [],
         }),
         fields: [
+          { kind: "toggle", key: "hidden", label: "Hide this from the website", hint: "Keeps it here as a draft. Visitors won't see it until you untick this and save." },
           { kind: "text", key: "title", label: "Project title" },
           { kind: "text", key: "shortTitle", label: "Short title", hint: "Used where space is tight." },
           {
@@ -239,6 +254,12 @@ export const sectionTypes: Record<SectionType, SectionTypeInfo> = {
             ],
           },
           { kind: "toggle", key: "featured", label: "Featured project", hint: "Shown in the box in the top banner. Mark only one." },
+          {
+            kind: "text",
+            key: "category",
+            label: "Category",
+            hint: "For example AI / ML or Web development. Filter buttons appear above the projects once two or more categories are used.",
+          },
           {
             kind: "list",
             key: "metrics",
@@ -287,7 +308,23 @@ export const sectionTypes: Record<SectionType, SectionTypeInfo> = {
               },
             ],
           },
+          { kind: "url", key: "videoUrl", label: "Walkthrough video link", hint: "Optional. A YouTube, Loom or Google Drive link to a recorded demo." },
           { kind: "text", key: "linkNote", label: "Note beside the links", hint: "Optional." },
+          {
+            kind: "list",
+            key: "caseStudy",
+            label: "Case study sections",
+            itemLabel: "case study section",
+            titleKey: "heading",
+            hint: "Optional write-up on the project page, for example Problem, Architecture, Data collection, Model comparison, Results, Monitoring. Only write what is true.",
+            newItem: () => ({ heading: "", body: "", image: "", imageAlt: "" }),
+            fields: [
+              { kind: "text", key: "heading", label: "Heading", hint: "For example Problem statement." },
+              { kind: "textarea", key: "body", label: "Text", rows: 6 },
+              { kind: "image", key: "image", label: "Image or diagram (optional)", accept: "image/*" },
+              { kind: "text", key: "imageAlt", label: "Image description for screen readers" },
+            ],
+          },
           {
             kind: "list",
             key: "screenshots",
@@ -318,6 +355,7 @@ export const sectionTypes: Record<SectionType, SectionTypeInfo> = {
         titleKey: "title",
         newItem: () => ({ title: "", body: "", kind: "trophy", photos: [], linkKey: "" }),
         fields: [
+          { kind: "toggle", key: "hidden", label: "Hide this from the website", hint: "Keeps it here as a draft. Visitors won't see it until you untick this and save." },
           { kind: "text", key: "title", label: "Title" },
           { kind: "textarea", key: "body", label: "Description", rows: 3 },
           {
@@ -370,6 +408,7 @@ export const sectionTypes: Record<SectionType, SectionTypeInfo> = {
         titleKey: "name",
         newItem: () => ({ name: "", issuer: "", date: "", proof: [], verifyUrl: "" }),
         fields: [
+          { kind: "toggle", key: "hidden", label: "Hide this from the website", hint: "Keeps it here as a draft. Visitors won't see it until you untick this and save." },
           { kind: "text", key: "name", label: "Certificate name" },
           { kind: "text", key: "issuer", label: "Issued by" },
           { kind: "text", key: "date", label: "Date", hint: "For example Nov 2026." },
@@ -404,6 +443,7 @@ export const sectionTypes: Record<SectionType, SectionTypeInfo> = {
         titleKey: "school",
         newItem: () => ({ school: "", program: "", period: "", location: "", score: "", current: false }),
         fields: [
+          { kind: "toggle", key: "hidden", label: "Hide this from the website", hint: "Keeps it here as a draft. Visitors won't see it until you untick this and save." },
           { kind: "text", key: "school", label: "School or college" },
           { kind: "text", key: "program", label: "Course or degree" },
           { kind: "text", key: "period", label: "Years", hint: "For example 2024 – 2028." },
@@ -443,6 +483,7 @@ export const sectionTypes: Record<SectionType, SectionTypeInfo> = {
         titleKey: "title",
         newItem: () => ({ title: "", subtitle: "", body: "", image: "", linkUrl: "", linkLabel: "" }),
         fields: [
+          { kind: "toggle", key: "hidden", label: "Hide this from the website", hint: "Keeps it here as a draft. Visitors won't see it until you untick this and save." },
           { kind: "text", key: "title", label: "Title" },
           { kind: "text", key: "subtitle", label: "Subtitle" },
           { kind: "textarea", key: "body", label: "Text", rows: 4 },
@@ -490,4 +531,30 @@ export function makeSection(type: SectionType, existingIds: string[]): Section {
     lede: "",
     data: info.newData(),
   } as Section;
+}
+
+/* ---------- checks before saving ---------- */
+
+export const isValidUrl = (v: string) => /^(https?:\/\/[^\s]+|\/[^\s]*|mailto:[^\s]+)$/i.test(v.trim());
+export const isValidEmail = (v: string) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim());
+
+/** Lists fields whose value can't work on the site, such as a link without https://. */
+export function findProblems(fields: Field[], value: Record<string, unknown> | undefined, where: string[] = []): string[] {
+  const out: string[] = [];
+  for (const f of fields) {
+    const v = value?.[f.key];
+    const place = [...where, f.label].join(" › ");
+    if ((f.kind === "url" || f.kind === "image" || f.kind === "file") && typeof v === "string" && v.trim() && !isValidUrl(v)) {
+      out.push(`${place}: "${v}" isn't a full web address. It should start with https://`);
+    }
+    if (f.kind === "email" && typeof v === "string" && v.trim() && !isValidEmail(v)) out.push(`${place}: "${v}" isn't a valid email address.`);
+    if (f.kind === "group") out.push(...findProblems(f.fields, v as Record<string, unknown>, [...where, f.label]));
+    if (f.kind === "list" && Array.isArray(v)) {
+      v.forEach((item, i) => {
+        const name = String((item as Record<string, unknown>)?.[f.titleKey] ?? "").trim() || `${f.itemLabel} ${i + 1}`;
+        out.push(...findProblems(f.fields, item as Record<string, unknown>, [...where, f.label, name]));
+      });
+    }
+  }
+  return out;
 }

@@ -6,7 +6,7 @@ import type { SectionShell } from "./types";
 
 /** A free-form section you add from the editor: a heading and a grid of cards. */
 export function Custom({ shell, data }: { shell: SectionShell; data: CustomData }) {
-  const items = (data.items ?? []).filter((c) => c.title || c.body || c.image);
+  const items = (data.items ?? []).filter((c) => !c.hidden && (c.title || c.body || c.image));
   return (
     <section id={shell.id} className={`band border-t border-line ${shell.tinted ? "bg-ink-950/40" : ""}`}>
       <div className="container-page">

@@ -5,6 +5,10 @@
  * site's Access & security settings). Saving writes straight to the GitHub
  * repository, which makes Netlify rebuild the site. Only GitHub accounts with
  * write access to the repository can save anything.
+ *
+ * The sign-in asks GitHub only for access to public repositories
+ * (public_repo), which is all this public site's repository needs, and the
+ * token is kept in this browser tab only (sessionStorage).
  */
 import type { SiteContent } from "@/lib/siteTypes";
 
@@ -45,7 +49,7 @@ export function signIn(): Promise<string> {
     const left = window.screenX + (window.outerWidth - w) / 2;
     const top = window.screenY + (window.outerHeight - h) / 2;
     const popup = window.open(
-      `${NETLIFY_ORIGIN}/auth?provider=github&site_id=${NETLIFY_SITE}&scope=repo`,
+      `${NETLIFY_ORIGIN}/auth?provider=github&site_id=${NETLIFY_SITE}&scope=public_repo`,
       "github-sign-in",
       `width=${w},height=${h},left=${left},top=${top}`,
     );
@@ -128,8 +132,8 @@ function bytesToBase64(bytes: Uint8Array) {
 
 const toBase64 = (text: string) => bytesToBase64(new TextEncoder().encode(text));
 
-export async function readSite(token: string): Promise<{ content: SiteContent; sha: string }> {
-  const res = await gh(token, `/repos/${REPO}/contents/${CONTENT_PATH}?ref=${BRANCH}&t=${Date.now()}`);
+export async function readSite(token: string, ref: string = BRANCH): Promise<{ content: SiteContent; sha: string }> {
+  const res = await gh(token, `/repos/${REPO}/contents/${CONTENT_PATH}?ref=${ref}&t=${Date.now()}`);
   if (res.status === 404) throw new EditorError("Your site content isn't on GitHub yet. Push the latest changes from your computer, then try again.");
   if (!res.ok) throw new EditorError(`Couldn't load your site content (GitHub said ${res.status}).`);
   const file = (await res.json()) as { content: string; sha: string };
@@ -168,9 +172,29 @@ export async function updateSite(
   throw new EditorError("The content changed while saving. Please try again.");
 }
 
+export type Version = { sha: string; date: string; message: string; author: string };
+
+/** The most recent saved versions of the site content, newest first. */
+export async function listHistory(token: string): Promise<Version[]> {
+  const res = await gh(token, `/repos/${REPO}/commits?sha=${BRANCH}&path=${encodeURIComponent(CONTENT_PATH)}&per_page=30`);
+  if (!res.ok) throw new EditorError(`Couldn't load the history (GitHub said ${res.status}).`);
+  const list = (await res.json()) as { sha: string; commit: { message: string; author: { date: string; name: string } } }[];
+  return list.map((c) => ({ sha: c.sha, date: c.commit.author.date, message: c.commit.message.split("\n")[0], author: c.commit.author.name }));
+}
+
+const LIMITS = {
+  pdf: { types: ["application/pdf"], exts: [".pdf"], max: 10, label: "a PDF" },
+  image: { types: ["image/jpeg", "image/png", "image/webp", "image/gif", "image/avif"], exts: [".jpg", ".jpeg", ".png", ".webp", ".gif", ".avif"], max: 8, label: "a JPG, PNG, WebP, GIF or AVIF image" },
+};
+
 /** Uploads an image or PDF into public/uploads and returns its address on the site. */
-export async function uploadFile(token: string, file: File): Promise<string> {
-  if (file.size > 20 * 1024 * 1024) throw new EditorError("That file is larger than 20 MB. Please use a smaller file.");
+export async function uploadFile(token: string, file: File, kind: "pdf" | "image" = "image"): Promise<string> {
+  const rule = LIMITS[kind];
+  const lower = file.name.toLowerCase();
+  if (!rule.types.includes(file.type) || !rule.exts.some((e) => lower.endsWith(e))) {
+    throw new EditorError(`"${file.name}" isn't ${rule.label}. Please choose ${rule.label}.`);
+  }
+  if (file.size > rule.max * 1024 * 1024) throw new EditorError(`"${file.name}" is larger than ${rule.max} MB. Please use a smaller file.`);
   const dot = file.name.lastIndexOf(".");
   const ext = dot > 0 ? file.name.slice(dot).toLowerCase() : "";
   const stem = (dot > 0 ? file.name.slice(0, dot) : file.name)

@@ -8,6 +8,8 @@ import {
   ChevronDown,
   CircleAlert,
   ExternalLink,
+  History,
+  Search,
   Eye,
   EyeOff,
   Loader2,
@@ -22,11 +24,12 @@ import {
 import type { Section, SectionType, SiteContent, SiteSettings } from "@/lib/siteTypes";
 import { GitHubIcon } from "@/components/ui/BrandIcons";
 import { btn, Fields, type Uploader } from "./fields";
-import { headingFields, makeSection, sectionName, sectionTypes, settingsFields } from "./schema";
-import { EditorError, forgetToken, loadToken, readSite, signIn, updateSite, uploadFile, whoAmI } from "./github";
+import { findProblems, headingFields, makeSection, sectionName, sectionTypes, settingsFields } from "./schema";
+import { EditorError, forgetToken, listHistory, loadToken, readSite, signIn, updateSite, uploadFile, whoAmI, type Version } from "./github";
 
 const LIVE_SITE = "https://hasin-portfolioo.netlify.app";
 const SETTINGS = "__settings";
+const DRAFT_KEY = "portfolio-editor-draft";
 
 type User = { login: string; avatar: string };
 type Status = { kind: "saving" | "saved" | "error"; msg: string };
@@ -46,6 +49,10 @@ export function AdminApp() {
   const [open, setOpen] = useState<Set<string>>(new Set());
   const [announce, setAnnounce] = useState("");
   const addDialog = useRef<HTMLDialogElement>(null);
+  const [savedDraft, setSavedDraft] = useState<{ at: string; draft: SiteContent } | null>(null);
+  const [history, setHistory] = useState<Version[] | null>(null);
+  const [historyBusy, setHistoryBusy] = useState("");
+  const [filter, setFilter] = useState("");
 
   /* ----- sign-in and loading ----- */
 
@@ -63,6 +70,12 @@ export function AdminApp() {
       setToken(t);
       setRemote(content);
       setDraft(structuredClone(content));
+      try {
+        const stored = JSON.parse(localStorage.getItem(DRAFT_KEY) ?? "null") as { at: string; draft: SiteContent } | null;
+        if (stored?.draft && !same(stored.draft, content)) setSavedDraft(stored);
+      } catch {
+        /* no saved draft */
+      }
       setPhase("ready");
     } catch (e) {
       setProblem(errorText(e));
@@ -125,6 +138,18 @@ export function AdminApp() {
     return [SETTINGS, ...draft.sections.map((s) => s.id)].filter(isDirty).length + (orderDirty ? 1 : 0);
   }, [draft, isDirty, orderDirty]);
 
+  // Keeps unsaved edits on this device, so a closed tab or lost connection doesn't lose work.
+  // Drafts live only in this browser and never reach the public site.
+  useEffect(() => {
+    if (!draft || savedDraft) return;
+    try {
+      if (dirtyCount > 0) localStorage.setItem(DRAFT_KEY, JSON.stringify({ at: new Date().toISOString(), draft }));
+      else localStorage.removeItem(DRAFT_KEY);
+    } catch {
+      /* storage full or unavailable */
+    }
+  }, [draft, dirtyCount, savedDraft]);
+
   useEffect(() => {
     const warn = (e: BeforeUnloadEvent) => {
       if (dirtyCount > 0) e.preventDefault();
@@ -143,9 +168,9 @@ export function AdminApp() {
     setAnnounce(st.msg);
   };
 
-  const upload: Uploader = (file) => {
+  const upload: Uploader = (file, kind) => {
     if (!token) return Promise.reject(new EditorError("Please sign in again."));
-    return uploadFile(token, file);
+    return uploadFile(token, file, kind);
   };
 
   const toggleOpen = (key: string, force?: boolean) =>
@@ -170,6 +195,11 @@ export function AdminApp() {
 
   async function saveSettings() {
     if (!token || !draft) return;
+    const problems = findProblems(settingsFields, draft.settings as unknown as Record<string, unknown>);
+    if (problems.length) {
+      setMessage(SETTINGS, { kind: "error", msg: `Please fix ${problems.length === 1 ? "this" : "these"} first: ${problems.slice(0, 3).join(" ")}` });
+      return;
+    }
     setMessage(SETTINGS, { kind: "saving", msg: "Saving site settings…" });
     try {
       const mine = draft.settings;
@@ -197,6 +227,14 @@ export function AdminApp() {
         setMessage(id, { kind: "error", msg: "Two projects have the same page address. Give each one its own." });
         return;
       }
+    }
+    const problems = [
+      ...findProblems(headingFields, mine as unknown as Record<string, unknown>),
+      ...findProblems(sectionTypes[mine.type].fields, mine.data as unknown as Record<string, unknown>),
+    ];
+    if (problems.length) {
+      setMessage(id, { kind: "error", msg: `Please fix ${problems.length === 1 ? "this" : "these"} first: ${problems.slice(0, 3).join(" ")}` });
+      return;
     }
     setMessage(id, { kind: "saving", msg: `Saving ${name}…` });
     const order = draft.sections.map((s) => s.id);
@@ -296,6 +334,40 @@ export function AdminApp() {
     setTimeout(() => goTo(s.id), 50);
   }
 
+  async function loadHistory() {
+    if (!token) return;
+    setHistoryBusy("Loading history…");
+    try {
+      setHistory(await listHistory(token));
+      setHistoryBusy("");
+    } catch (e) {
+      setHistoryBusy(errorText(e));
+    }
+  }
+
+  async function restoreVersion(v: Version) {
+    if (!token) return;
+    const when = new Date(v.date).toLocaleString();
+    if (
+      !window.confirm(
+        `Restore your whole site to how it was on ${when}?\n\n"${v.message}"\n\nThis replaces the current content on the live site. The current version stays in this history, so you can switch back.`,
+      )
+    )
+      return;
+    setHistoryBusy(`Restoring the version from ${when}…`);
+    try {
+      const { content: old } = await readSite(token, v.sha);
+      const res = await updateSite(token, `Restore the version from ${when} using the site editor`, () => old);
+      setRemote(res.content);
+      setDraft(structuredClone(res.content));
+      setHistoryBusy(`Restored the version from ${when}. Your live site updates in about a minute.`);
+      setAnnounce(`Restored the version from ${when}.`);
+      setHistory(await listHistory(token));
+    } catch (e) {
+      setHistoryBusy(errorText(e));
+    }
+  }
+
   /* ----- screens ----- */
 
   const shell = (children: React.ReactNode) => (
@@ -388,8 +460,22 @@ export function AdminApp() {
         <aside className="lg:sticky lg:top-24 lg:self-start">
           <nav aria-label="Sections" className="rounded-2xl border border-slate-300 bg-white p-3">
             <p className="px-2 pb-2 text-[13px] font-bold tracking-wide text-slate-600 uppercase">Jump to</p>
+            <div className="relative mb-2">
+              <Search className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-slate-500" aria-hidden="true" />
+              <label htmlFor="section-filter" className="sr-only">
+                Find a section
+              </label>
+              <input
+                id="section-filter"
+                type="search"
+                value={filter}
+                onChange={(e) => setFilter(e.target.value)}
+                placeholder="Find a section"
+                className="block w-full rounded-lg border border-slate-400 py-2 pr-3 pl-9 text-[15px] text-slate-900 placeholder:text-slate-500 focus:border-blue-700 focus:outline-none focus:ring-4 focus:ring-blue-200"
+              />
+            </div>
             <ul className="space-y-0.5">
-              {cards.map((c) => (
+              {cards.filter((c) => !filter.trim() || `${c.name} ${c.type}`.toLowerCase().includes(filter.trim().toLowerCase())).map((c) => (
                 <li key={c.key}>
                   <button
                     type="button"
@@ -417,9 +503,38 @@ export function AdminApp() {
               <li>Your live site updates about a minute later.</li>
             </ol>
             <p className="mt-2">
-              Use the arrows to reorder sections, untick <strong>Show this section on the website</strong> inside a section to hide it, and use <strong>Add a section</strong> at the bottom for something new.
+              Use the arrows to reorder sections, untick <strong>Show this section on the website</strong> inside a section to hide it, and use <strong>Add a section</strong> at the bottom for something new. To keep a single item as a draft, tick <strong>Hide this from the website</strong> on it.
             </p>
           </div>
+
+          {savedDraft && (
+            <div className="flex flex-wrap items-center gap-3 rounded-2xl border border-blue-300 bg-white p-4" role="region" aria-label="Unsaved changes from earlier">
+              <p className="flex-1 text-[15.5px] text-slate-900">
+                <strong>You have unsaved changes from {new Date(savedDraft.at).toLocaleString()}</strong> on this device. Bring them back to keep working on them?
+              </p>
+              <button
+                type="button"
+                className={`${btn.base} ${btn.primary}`}
+                onClick={() => {
+                  setDraft(savedDraft.draft);
+                  setSavedDraft(null);
+                  setAnnounce("Your earlier unsaved changes are back. Save each section to publish them.");
+                }}
+              >
+                Bring them back
+              </button>
+              <button
+                type="button"
+                className={`${btn.base} ${btn.secondary}`}
+                onClick={() => {
+                  localStorage.removeItem(DRAFT_KEY);
+                  setSavedDraft(null);
+                }}
+              >
+                Discard them
+              </button>
+            </div>
+          )}
 
           {orderDirty && (
             <div className="sticky top-20 z-10 flex flex-wrap items-center gap-3 rounded-2xl border border-amber-300 bg-amber-50 p-4 shadow-sm" role="region" aria-label="Section order">
@@ -555,6 +670,43 @@ export function AdminApp() {
               </Card>
             );
           })}
+
+          <section aria-labelledby="history-title" className="rounded-2xl border border-slate-300 bg-white p-4 shadow-sm sm:p-6">
+            <h2 id="history-title" className="flex items-center gap-2 text-[18px] font-bold">
+              <History className="size-5" aria-hidden="true" /> History and restore
+            </h2>
+            <p className="mt-1 text-[15px] text-slate-600">Every save is kept. If something goes wrong, you can put the whole site back to an earlier version.</p>
+            {!history && (
+              <button type="button" className={`${btn.base} ${btn.secondary} mt-4`} onClick={loadHistory}>
+                Show saved versions
+              </button>
+            )}
+            {historyBusy && (
+              <p role="status" className="mt-3 text-[15px] text-slate-800">
+                {historyBusy}
+              </p>
+            )}
+            {history && (
+              <ol className="mt-4 divide-y divide-slate-200 rounded-xl border border-slate-300">
+                {history.map((v, i) => (
+                  <li key={v.sha} className="flex flex-wrap items-center gap-3 p-3">
+                    <div className="min-w-0 flex-1">
+                      <p className="text-[15px] font-semibold text-slate-900">{v.message}</p>
+                      <p className="text-[14px] text-slate-600">
+                        <time dateTime={v.date}>{new Date(v.date).toLocaleString()}</time>
+                        {i === 0 && " · current version"}
+                      </p>
+                    </div>
+                    {i > 0 && (
+                      <button type="button" className={`${btn.base} ${btn.secondary}`} onClick={() => restoreVersion(v)}>
+                        Restore <span className="sr-only">the version from {new Date(v.date).toLocaleString()}</span>
+                      </button>
+                    )}
+                  </li>
+                ))}
+              </ol>
+            )}
+          </section>
 
           <div className="pt-2">
             <button id="add-section" type="button" className={`${btn.base} ${btn.primary} w-full text-[16px]`} onClick={() => addDialog.current?.showModal()}>

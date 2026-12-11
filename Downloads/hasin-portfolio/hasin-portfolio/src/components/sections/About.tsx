@@ -30,28 +30,28 @@ export function About({ shell, data }: { shell: SectionShell; data: AboutData })
                 {facts.map((f, i) => {
                   const Icon = factIcons[f.icon as keyof typeof factIcons] ?? Info;
                   return (
-                    <div key={i} className="flex gap-4">
-                      <Icon className="mt-0.5 size-5 shrink-0 text-sky" aria-hidden="true" />
-                      <div>
-                        <dt className="text-[13px] text-fog">{f.label}</dt>
-                        <dd className="text-white">{f.value}</dd>
-                      </div>
+                    <div key={i} className="relative pl-9">
+                      <dt className="text-[13px] text-fog">
+                        <Icon className="absolute top-0.5 left-0 size-5 text-sky" aria-hidden="true" />
+                        {f.label}
+                      </dt>
+                      <dd className="text-white">{f.value}</dd>
                     </div>
                   );
                 })}
                 {focus.length > 0 && (
-                  <div className="flex gap-4">
-                    <Sparkles className="mt-0.5 size-5 shrink-0 text-sky" aria-hidden="true" />
-                    <div>
-                      <dt className="text-[13px] text-fog">{data.focusLabel}</dt>
-                      <dd className="mt-2 flex flex-wrap gap-2">
-                        {focus.map((f) => (
-                          <span key={f} className="chip">
-                            {f}
-                          </span>
-                        ))}
-                      </dd>
-                    </div>
+                  <div className="relative pl-9">
+                    <dt className="text-[13px] text-fog">
+                      <Sparkles className="absolute top-0.5 left-0 size-5 text-sky" aria-hidden="true" />
+                      {data.focusLabel}
+                    </dt>
+                    <dd className="mt-2 flex flex-wrap gap-2">
+                      {focus.map((f) => (
+                        <span key={f} className="chip">
+                          {f}
+                        </span>
+                      ))}
+                    </dd>
                   </div>
                 )}
               </dl>

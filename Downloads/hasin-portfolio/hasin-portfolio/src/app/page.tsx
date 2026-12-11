@@ -11,6 +11,8 @@ import { Contact } from "@/components/sections/Contact";
 import { Custom } from "@/components/sections/Custom";
 import type { SectionShell } from "@/components/sections/types";
 import { sections } from "@/data/site";
+import { PageExtras, SkipLink } from "@/components/SiteChrome";
+import { homeJsonLd, jsonLdHtml } from "@/lib/structuredData";
 import type { Section } from "@/lib/siteTypes";
 
 const shellOf = (s: Section, tinted: boolean): SectionShell => ({
@@ -82,9 +84,14 @@ function renderSections(): ReactNode[] {
 export default function Home() {
   return (
     <>
+      <SkipLink />
       <SiteNavbar />
-      <main>{renderSections()}</main>
+      <main id="main" tabIndex={-1} className="focus:outline-none">
+        {renderSections()}
+      </main>
       <Footer />
+      <PageExtras />
+      <script type="application/ld+json" dangerouslySetInnerHTML={jsonLdHtml(homeJsonLd())} />
     </>
   );
 }

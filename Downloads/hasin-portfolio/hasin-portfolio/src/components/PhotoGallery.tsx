@@ -3,7 +3,7 @@
 import { ChevronLeft, ChevronRight, Images, Maximize2, X } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
 
-export type Photo = { src: string; alt: string; caption: string };
+export type Photo = { src: string; alt: string; caption: string; srcSet?: string };
 
 /** Full-screen viewer with Esc to close and arrow keys to move between photos. */
 function Lightbox({
@@ -70,7 +70,7 @@ function Lightbox({
         onClick={(e) => e.target === e.currentTarget && onClose()}
       >
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={photo.src} alt={photo.alt} className="max-h-full max-w-full rounded-xl object-contain shadow-2xl" />
+        <img src={photo.src} srcSet={photo.srcSet} sizes="100vw" alt={photo.alt} className="max-h-full max-w-full rounded-xl object-contain shadow-2xl" />
         {photos.length > 1 && (
           <>
             <button
@@ -156,6 +156,8 @@ export function ScreenshotGallery({ photos, title }: { photos: Photo[]; title: s
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src={p.src}
+                  srcSet={p.srcSet}
+                  sizes="(min-width: 1024px) 480px, 100vw"
                   alt={p.alt}
                   loading="lazy"
                   className={`w-full object-cover object-left-top transition-transform duration-500 group-hover:scale-[1.02] ${

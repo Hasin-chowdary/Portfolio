@@ -42,6 +42,7 @@ export function ProjectLinks({ project, size = "sm" }: { project: Project; size?
 
 export function ProjectCard({ project, featured = false }: { project: Project; featured?: boolean }) {
   const href = `/projects/${project.slug}`;
+  const cover = project.screenshots?.[0];
 
   return (
     <article
@@ -54,6 +55,7 @@ export function ProjectCard({ project, featured = false }: { project: Project; f
           kind={project.thumbnail}
           id={`thumb-${project.slug}`}
           animated={featured}
+          image={cover ? { src: cover.src, srcSet: cover.srcSet, alt: "" } : undefined}
           className={featured ? "aspect-[16/11] lg:aspect-auto lg:h-full lg:min-h-[460px]" : "aspect-[16/10]"}
         />
       </Link>
@@ -70,9 +72,9 @@ export function ProjectCard({ project, featured = false }: { project: Project; f
         {featured && (
           <dl className="mt-6 grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-line bg-line">
             {project.metrics.map((m) => (
-              <div key={m.label} className="bg-ink-850 p-4">
-                <dd className="text-2xl font-light whitespace-nowrap text-white">{m.value}</dd>
+              <div key={m.label} className="flex flex-col-reverse bg-ink-850 p-4">
                 <dt className="mt-0.5 text-[13px] text-fog">{m.label}</dt>
+                <dd className="text-2xl font-light whitespace-nowrap text-white">{m.value}</dd>
               </div>
             ))}
           </dl>

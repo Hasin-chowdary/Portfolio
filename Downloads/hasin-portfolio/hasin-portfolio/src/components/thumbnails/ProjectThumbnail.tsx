@@ -20,7 +20,7 @@ export function ProjectThumbnail({
   className?: string;
   animated?: boolean;
   /** A real screenshot. When given, it replaces the illustration. */
-  image?: { src: string; alt: string };
+  image?: { src: string; alt: string; srcSet?: string };
 }) {
   if (image) {
     return (
@@ -28,8 +28,11 @@ export function ProjectThumbnail({
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           src={image.src}
+          srcSet={image.srcSet}
+          sizes="(min-width: 1024px) 600px, 100vw"
           alt={image.alt}
           loading="lazy"
+          decoding="async"
           className="absolute inset-0 h-full w-full object-cover object-[70%_center] transition-transform duration-500 group-hover:scale-[1.03]"
         />
       </div>

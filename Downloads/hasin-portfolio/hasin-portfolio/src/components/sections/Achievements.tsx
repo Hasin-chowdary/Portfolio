@@ -3,11 +3,12 @@ import type { AchievementsData } from "@/lib/siteTypes";
 import type { SectionShell } from "./types";
 import { profile } from "@/data/profile";
 import { PhotoGallery } from "../PhotoGallery";
+import { withSrcSet } from "@/lib/imageVariants";
 import { SectionHeading } from "../ui/SectionHeading";
 import { Reveal } from "../ui/Reveal";
 
 export function Achievements({ shell, data }: { shell: SectionShell; data: AchievementsData }) {
-  const achievements = (data.items ?? []).filter((a) => a.title || a.body);
+  const achievements = (data.items ?? []).filter((a) => !a.hidden && (a.title || a.body));
   return (
     <section id={shell.id} className={`band border-t border-line ${shell.tinted ? "bg-ink-950/40" : ""}`}>
       <div className="container-page">
@@ -19,7 +20,7 @@ export function Achievements({ shell, data }: { shell: SectionShell; data: Achie
             const Icon = a.kind === "rating" ? TrendingUp : Trophy;
             const key = a.linkKey as "github" | "linkedin" | "codechef";
             const link = key && key in profile.links ? profile.links[key] : null;
-            const photos = (a.photos ?? []).filter((p) => p.src).map((p) => ({ src: p.src, caption: p.caption, alt: p.alt || p.caption }));
+            const photos = (a.photos ?? []).filter((p) => p.src).map((p) => withSrcSet({ src: p.src, caption: p.caption, alt: p.alt || p.caption }));
             return (
               <Reveal key={i} delay={i * 100}>
                 <div className="panel flex h-full gap-5 p-6 sm:p-7">

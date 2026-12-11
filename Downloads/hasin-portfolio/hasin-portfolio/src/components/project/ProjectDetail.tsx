@@ -1,13 +1,16 @@
 import Link from "next/link";
-import { ArrowLeft, ArrowRight, Check } from "lucide-react";
+import { ArrowLeft, ArrowRight, Check, PlayCircle } from "lucide-react";
 import { projects, type Project } from "@/data/projects";
 import { ProjectThumbnail } from "../thumbnails/ProjectThumbnail";
 import { TagList } from "../ui/Tag";
 import { ProjectLinks } from "./ProjectCard";
+import { LinkButton } from "../ui/LinkButton";
 
 export function ProjectDetail({ project }: { project: Project }) {
   const idx = projects.findIndex((p) => p.slug === project.slug);
-  const next = projects[(idx + 1) % projects.length];
+  const next = projects.length > 1 ? projects[(idx + 1) % projects.length] : null;
+  const shots = project.screenshots ?? [];
+  const [cover, ...moreShots] = shots;
 
   return (
     <article className="pt-24 pb-20 sm:pt-28">
@@ -22,30 +25,71 @@ export function ProjectDetail({ project }: { project: Project }) {
           <p className="mt-5 text-[18px] leading-relaxed text-mist">{project.description}</p>
           <div className="mt-8 flex flex-wrap gap-2">
             <ProjectLinks project={project} size="md" />
+            {project.videoUrl && (
+              <LinkButton href={project.videoUrl} external size="md" icon={<PlayCircle className="size-4" aria-hidden="true" />}>
+                Watch walkthrough
+              </LinkButton>
+            )}
           </div>
           {project.linkNote && <p className="mt-3 text-sm text-fog">{project.linkNote}</p>}
         </header>
 
-        <ProjectThumbnail
-          kind={project.thumbnail}
-          id={`detail-${project.slug}`}
-          animated
-          className="mt-12 aspect-[16/9] rounded-2xl border border-line sm:aspect-[21/9]"
-        />
-        <p className="mt-3 text-[13px] text-fog">
-          {project.screenshots?.length
-            ? "Illustrative visual. Use the Screenshots button above to see the real app."
-            : "Illustrative visual. Project screenshots will be added here."}
-        </p>
+        {cover ? (
+          <figure className="mt-12">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={cover.src}
+              srcSet={cover.srcSet}
+              sizes="(min-width: 1280px) 1216px, 100vw"
+              alt={cover.alt || cover.caption}
+              width={1600}
+              height={900}
+              fetchPriority="high"
+              className="aspect-[16/9] w-full rounded-2xl border border-line bg-ink-950 object-cover"
+            />
+            {cover.caption && <figcaption className="mt-3 text-[13px] text-fog">{cover.caption}</figcaption>}
+          </figure>
+        ) : (
+          <>
+            <ProjectThumbnail
+              kind={project.thumbnail}
+              id={`detail-${project.slug}`}
+              animated
+              className="mt-12 aspect-[16/9] rounded-2xl border border-line sm:aspect-[21/9]"
+            />
+            <p className="mt-3 text-[13px] text-fog">Illustrative visual. Project screenshots will be added here.</p>
+          </>
+        )}
 
+        {project.metrics.length > 0 && (
         <dl className={`mt-12 grid gap-px overflow-hidden rounded-2xl border border-line bg-line grid-cols-2 ${project.metrics.length > 3 ? "lg:grid-cols-4" : "lg:grid-cols-3"}`}>
           {project.metrics.map((m) => (
-            <div key={m.label} className="bg-ink-850 p-5 sm:p-6">
-              <dd className="text-[clamp(1.5rem,3vw,2.2rem)] font-light whitespace-nowrap text-white">{m.value}</dd>
+            <div key={m.label} className="flex flex-col-reverse bg-ink-850 p-5 sm:p-6">
               <dt className="mt-1 text-sm text-fog">{m.label}</dt>
+              <dd className="text-[clamp(1.5rem,3vw,2.2rem)] font-light whitespace-nowrap text-white">{m.value}</dd>
             </div>
           ))}
         </dl>
+        )}
+
+        {project.caseStudy && project.caseStudy.length > 0 && (
+          <div className="mt-16 space-y-12">
+            {project.caseStudy.map((c, i) => (
+              <section key={i} aria-labelledby={`case-${i}`} className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-12">
+                <div>
+                  <h2 id={`case-${i}`} className="text-2xl font-light">
+                    {c.heading}
+                  </h2>
+                  <p className="mt-4 whitespace-pre-line text-[16.5px] leading-relaxed text-mist">{c.body}</p>
+                </div>
+                {c.image && (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img src={c.image} alt={c.imageAlt || ""} loading="lazy" decoding="async" className="w-full rounded-2xl border border-line bg-ink-950" />
+                )}
+              </section>
+            ))}
+          </div>
+        )}
 
         {project.pipeline && (
           <section className="mt-16" aria-labelledby="pipeline">
@@ -71,7 +115,7 @@ export function ProjectDetail({ project }: { project: Project }) {
           <section aria-labelledby="built">
             <h2 id="built" className="text-2xl font-light">What I built</h2>
             <ul className="mt-6 space-y-4">
-              {project.details.map((d) => (
+              {project.details.filter((d) => d.trim()).map((d) => (
                 <li key={d} className="flex gap-3 text-[16.5px] leading-relaxed text-mist">
                   <Check className="mt-1 size-4 shrink-0 text-sky" aria-hidden="true" />
                   {d}
@@ -87,6 +131,34 @@ export function ProjectDetail({ project }: { project: Project }) {
           </aside>
         </div>
 
+        {moreShots.length > 0 && (
+          <section className="mt-16" aria-labelledby="screens">
+            <h2 id="screens" className="text-2xl font-light">Screenshots</h2>
+            <ul className="mt-6 grid gap-6 md:grid-cols-2">
+              {moreShots.map((s) => (
+                <li key={s.src}>
+                  <figure>
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src={s.src}
+                      srcSet={s.srcSet}
+                      sizes="(min-width: 640px) 50vw, 100vw"
+                      alt={s.alt || s.caption}
+                      width={1600}
+                      height={900}
+                      loading="lazy"
+                      decoding="async"
+                      className="aspect-[16/9] w-full rounded-xl border border-line bg-ink-950 object-cover"
+                    />
+                    {s.caption && <figcaption className="mt-2 text-[13.5px] leading-snug text-fog">{s.caption}</figcaption>}
+                  </figure>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
+
+        {next && (
         <Link
           href={`/projects/${next.slug}`}
           className="group mt-20 flex items-center justify-between gap-6 rounded-2xl border border-line p-6 transition-colors hover:border-sky/40 sm:p-8"
@@ -97,6 +169,7 @@ export function ProjectDetail({ project }: { project: Project }) {
           </span>
           <ArrowRight className="size-5 shrink-0 text-sky transition-transform group-hover:translate-x-1" aria-hidden="true" />
         </Link>
+        )}
       </div>
     </article>
   );

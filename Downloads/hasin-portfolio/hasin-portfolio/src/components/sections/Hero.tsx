@@ -4,7 +4,6 @@ import { profile } from "@/data/profile";
 import { projects } from "@/data/projects";
 import { LinkButton } from "../ui/LinkButton";
 import { GitHubIcon, LinkedInIcon } from "../ui/BrandIcons";
-import { NeuralField } from "../thumbnails/NeuralField";
 import type { HeroData } from "@/lib/siteTypes";
 
 export function Hero({ id, data, projectsAnchor }: { id: string; data: HeroData; projectsAnchor: string | null }) {
@@ -19,7 +18,9 @@ export function Hero({ id, data, projectsAnchor }: { id: string; data: HeroData;
         className="absolute -z-10 top-16 right-[-30%] w-[150%] opacity-45 sm:right-[-18%] sm:w-[95%] lg:top-6 lg:right-[-8%] lg:w-[min(64vw,820px)] lg:opacity-100"
         aria-hidden="true"
       >
-        <NeuralField className="h-auto w-full" />
+        {/* Static file: keeps ~30 KB of SVG out of the page and off the main thread. */}
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src="/art/neural-field.svg" alt="" width={720} height={600} decoding="async" className="h-auto w-full" />
       </div>
       <div className="absolute inset-0 -z-10 bg-[linear-gradient(90deg,var(--color-ink-900)_10%,rgb(7_26_45/0.75)_45%,transparent_80%)] max-lg:bg-[linear-gradient(180deg,rgb(7_26_45/0.3),var(--color-ink-900)_85%)]" aria-hidden="true" />
 
@@ -88,10 +89,9 @@ export function Hero({ id, data, projectsAnchor }: { id: string; data: HeroData;
             <p className="mt-1 text-lg font-medium text-white">{featured.title}</p>
             <dl className="mt-4 grid grid-cols-2 gap-x-6 gap-y-3 sm:grid-cols-4">
               {featured.metrics.map((m) => (
-                <div key={m.label}>
-                  <dt className="sr-only">{m.label}</dt>
+                <div key={m.label} className="flex flex-col-reverse">
+                  <dt className="text-[13px] leading-tight text-fog">{m.label}</dt>
                   <dd className="text-xl font-light whitespace-nowrap text-white">{m.value}</dd>
-                  <dd className="text-[13px] leading-tight text-fog">{m.label}</dd>
                 </div>
               ))}
             </dl>

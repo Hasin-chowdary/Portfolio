@@ -1,3 +1,4 @@
+import { withSrcSet } from "@/lib/imageVariants";
 import { allSections } from "./site";
 import type { RawProject } from "@/lib/siteTypes";
 
@@ -11,6 +12,9 @@ export type ThumbnailKind = "traffic" | "classification" | "schedule";
 export type Metric = { value: string; label: string };
 
 export type Project = {
+  category?: string;
+  caseStudy?: { heading: string; body: string; image?: string; imageAlt?: string }[];
+  videoUrl?: string;
   slug: string;
   title: string;
   shortTitle: string;
@@ -37,7 +41,7 @@ export type Project = {
    * Real screenshots (files in /public/projects). The first one becomes the card cover.
    * Projects without screenshots fall back to a drawn, labelled illustration.
    */
-  screenshots?: { src: string; alt: string; caption: string }[];
+  screenshots?: { src: string; alt: string; caption: string; srcSet?: string }[];
   featured?: boolean;
 };
 
@@ -47,7 +51,7 @@ const source = allSections.find((x) => x.type === "projects");
 const rawProjects: RawProject[] = source && source.type === "projects" && Array.isArray(source.data.items) ? source.data.items : [];
 
 export const projects: Project[] = rawProjects
-  .filter((p) => p.slug && p.title)
+  .filter((p) => p.slug && p.title && !p.hidden)
   .map((p) => ({
   ...p,
   metrics: p.metrics ?? [],
@@ -56,7 +60,10 @@ export const projects: Project[] = rawProjects
   thumbnail: thumbnails.includes(p.thumbnail as ThumbnailKind) ? (p.thumbnail as ThumbnailKind) : "classification",
   pipeline: p.pipeline?.length ? p.pipeline : undefined,
   linkNote: p.linkNote || undefined,
-  screenshots: p.screenshots?.length ? p.screenshots : undefined,
+  screenshots: p.screenshots?.filter((s) => s.src).length ? p.screenshots.filter((s) => s.src).map(withSrcSet) : undefined,
+  category: p.category?.trim() || undefined,
+  caseStudy: (p.caseStudy ?? []).filter((c) => c.heading?.trim() || c.body?.trim()),
+  videoUrl: p.videoUrl?.trim() || undefined,
   links: {
     github: p.links?.github || false,
     demo: p.links?.demo || false,

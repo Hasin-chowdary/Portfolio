@@ -3,6 +3,7 @@
 import { Check, Copy, Info, Mail, Send } from "lucide-react";
 import { useState, type FormEvent } from "react";
 import { profile } from "@/data/profile";
+import { track } from "./Analytics";
 
 /**
  * Contact form.
@@ -44,6 +45,7 @@ export function ContactForm() {
       });
       if (!res.ok) throw new Error(String(res.status));
       setStatus("sent");
+      track("generate_lead", { method: "contact_form" });
       setDraft({ name: "", email: "", message: "" });
     } catch {
       setStatus("error");
