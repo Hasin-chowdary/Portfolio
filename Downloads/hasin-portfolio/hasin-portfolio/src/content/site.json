@@ -434,7 +434,43 @@
             "featured": false,
             "pipeline": [],
             "linkNote": "",
-            "screenshots": []
+            "screenshots": [
+              {
+                "src": "/projects/gym/dashboard.jpg",
+                "caption": "Student dashboard with gym session booking and calendar",
+                "alt": "BVRIT Sports Hub dashboard showing a welcome message, the college ID reminder, shortcuts for gym, indoor and outdoor sports, the session booking form and a calendar"
+              },
+              {
+                "src": "/projects/gym/slot-booking.jpg",
+                "caption": "Slot booking with live capacity and session timing rules",
+                "alt": "Book a Session panel with morning and evening sessions, a slots-filled bar at 0 of 8, and a message that today’s morning slots have already started"
+              },
+              {
+                "src": "/projects/gym/menu.jpg",
+                "caption": "Side menu linking every section of the portal",
+                "alt": "Open side menu listing Indoor Sports Entry, Outdoor Sports Equipment, Announcements, My Profile, Workout Schedule, Hostel Quick Diet, Protein and Supplements, Body Coolants and Safety Precautions"
+              },
+              {
+                "src": "/projects/gym/indoor-sports.jpg",
+                "caption": "Indoor sports entry and exit logging",
+                "alt": "Indoor Sports Entry page where a student picks carrom, chess, badminton or table tennis and marks entry, with timing 10 AM to 4 PM IST"
+              },
+              {
+                "src": "/projects/gym/workout-schedule.jpg",
+                "caption": "Weekly workout schedule with tutorial videos",
+                "alt": "Weekly Workout Schedule with cards for Monday chest day, Tuesday back day and Wednesday leg day, each with a play button for a tutorial video"
+              },
+              {
+                "src": "/projects/gym/hostel-diet.jpg",
+                "caption": "AI hostel diet planner with daily calorie and protein tracking",
+                "alt": "Hostel Quick Diet page with goal, diet and budget options, a custom request box, a Generate AI Hostel Plan button, an add-your-own-dish estimator and daily calorie and protein progress bars"
+              },
+              {
+                "src": "/projects/gym/supplements.jpg",
+                "caption": "AI nutrition search and trusted supplement stores",
+                "alt": "Protein and Supplements page with an AI nutrition search box and a list of Indian supplement websites"
+              }
+            ]
           }
         ]
       }
