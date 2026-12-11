@@ -20,12 +20,17 @@ export function ScreenshotCarousel({ shots, title }: { shots: Shot[]; title: str
     <section
       className="mt-12"
       aria-roledescription="carousel"
-      aria-label={`${title} screenshots`}
+      aria-labelledby="screenshots-heading"
       onKeyDown={(e) => {
         if (e.key === "ArrowLeft") go(-1);
         if (e.key === "ArrowRight") go(1);
       }}
     >
+      <h2 id="screenshots-heading" className="text-2xl font-light">
+        Screenshots
+        <span className="sr-only"> of {title}</span>
+      </h2>
+      <div className="mx-auto mt-5 max-w-4xl">
       <div
         className="relative overflow-hidden rounded-2xl border border-line bg-ink-950"
         onTouchStart={(e) => (touchX.current = e.touches[0].clientX)}
@@ -42,7 +47,7 @@ export function ScreenshotCarousel({ shots, title }: { shots: Shot[]; title: str
             key={s.src}
             src={s.src}
             srcSet={s.srcSet}
-            sizes="(min-width: 1280px) 1216px, 100vw"
+            sizes="(min-width: 960px) 896px, 100vw"
             alt={s.alt || s.caption}
             width={1600}
             height={900}
@@ -50,7 +55,7 @@ export function ScreenshotCarousel({ shots, title }: { shots: Shot[]; title: str
             fetchPriority={i === 0 ? "high" : undefined}
             decoding="async"
             aria-hidden={i !== index}
-            className={`aspect-[16/9] w-full object-contain ${i === index ? "block" : "hidden"}`}
+            className={`mx-auto aspect-[16/9] max-h-[55vh] w-full object-contain ${i === index ? "block" : "hidden"}`}
           />
         ))}
 
@@ -85,6 +90,7 @@ export function ScreenshotCarousel({ shots, title }: { shots: Shot[]; title: str
             {index + 1} of {count}
           </p>
         )}
+      </div>
       </div>
     </section>
   );
