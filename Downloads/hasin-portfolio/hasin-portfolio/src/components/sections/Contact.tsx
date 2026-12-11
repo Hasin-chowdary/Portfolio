@@ -5,6 +5,8 @@ import { ContactForm } from "../ContactForm";
 import { GitHubIcon, LinkedInIcon } from "../ui/BrandIcons";
 import { SectionHeading } from "../ui/SectionHeading";
 import { Reveal } from "../ui/Reveal";
+import type { ContactData } from "@/lib/siteTypes";
+import type { SectionShell } from "./types";
 
 function Row({ icon, label, value, href, download }: { icon: ReactNode; label: string; value: string; href: string | null; download?: boolean }) {
   const inner = (
@@ -32,27 +34,26 @@ function Row({ icon, label, value, href, download }: { icon: ReactNode; label: s
   );
 }
 
-export function Contact() {
+export function Contact({ shell, data }: { shell: SectionShell; data: ContactData }) {
   const { email, links } = profile;
+  const showForm = data.showForm !== false;
   return (
-    <section id="contact" className="band border-t border-line bg-ink-950/40">
-      <div className="container-page grid gap-12 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-16">
+    <section id={shell.id} className={`band border-t border-line ${shell.tinted ? "bg-ink-950/40" : ""}`}>
+      <div className={`container-page grid gap-12 ${showForm ? "lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-16" : ""}`}>
         <Reveal>
-          <SectionHeading
-            kicker="Contact"
-            title="Let's talk about ML roles, internships or projects"
-            lede="The quickest way to reach me is email or LinkedIn."
-          />
+          <SectionHeading kicker={shell.kicker} title={shell.title} lede={shell.lede} />
           <div className="space-y-3">
             <Row icon={<Mail className="size-5" />} label="Email" value={email ?? "Email coming soon"} href={email ? `mailto:${email}` : null} />
-            <Row icon={<LinkedInIcon className="size-5" />} label="LinkedIn" value={links.linkedin ? "Hasin Chowdary" : "Profile coming soon"} href={links.linkedin} />
+            <Row icon={<LinkedInIcon className="size-5" />} label="LinkedIn" value={links.linkedin ? data.linkedinDisplayName || profile.name : "Profile coming soon"} href={links.linkedin} />
             <Row icon={<GitHubIcon className="size-5" />} label="GitHub" value={links.github ? links.github.replace(/^https?:\/\//, "") : "Profile coming soon"} href={links.github} />
-            <Row icon={<Download className="size-5" />} label="Resume" value="Download PDF" href={links.resume} download />
+            {links.resume && <Row icon={<Download className="size-5" />} label="Resume" value={data.resumeRowText || "Download PDF"} href={links.resume} download />}
           </div>
         </Reveal>
-        <Reveal delay={120}>
-          <ContactForm />
-        </Reveal>
+        {showForm && (
+          <Reveal delay={120}>
+            <ContactForm />
+          </Reveal>
+        )}
       </div>
     </section>
   );

@@ -5,12 +5,14 @@ import { projects } from "@/data/projects";
 import { LinkButton } from "../ui/LinkButton";
 import { GitHubIcon, LinkedInIcon } from "../ui/BrandIcons";
 import { NeuralField } from "../thumbnails/NeuralField";
+import type { HeroData } from "@/lib/siteTypes";
 
-export function Hero() {
-  const featured = projects.find((p) => p.featured) ?? projects[0];
+export function Hero({ id, data, projectsAnchor }: { id: string; data: HeroData; projectsAnchor: string | null }) {
+  const featured = data.showFeaturedProject !== false ? (projects.find((p) => p.featured) ?? projects[0]) : undefined;
+  const subtitle = data.subtitle ?? [];
 
   return (
-    <section id="top" className="relative isolate overflow-hidden bg-ink-900 pt-28 pb-12 sm:pt-36 sm:pb-16">
+    <section id={id} className="relative isolate overflow-hidden bg-ink-900 pt-28 pb-12 sm:pt-36 sm:pb-16">
       {/* Subtle animated background: survey grid + neural network with flowing signals */}
       <div className="survey-grid absolute inset-0 -z-20 [mask-image:radial-gradient(ellipse_at_70%_40%,black,transparent_75%)]" aria-hidden="true" />
       <div
@@ -23,13 +25,13 @@ export function Hero() {
 
       <div className="container-page">
         <div className="max-w-[640px] animate-fade-up">
-          {profile.availability && (
+          {data.availability?.trim() && (
           <p className="mb-6 inline-flex items-center gap-2 rounded-full border border-line bg-ink-850/70 px-3.5 py-1.5 text-[13.5px] text-mist backdrop-blur">
             <span className="relative flex size-2">
               <span className="absolute inline-flex size-full animate-ping rounded-full bg-sky/70" />
               <span className="relative inline-flex size-2 rounded-full bg-sky" />
             </span>
-            {profile.availability}
+            {data.availability}
           </p>
           )}
 
@@ -38,11 +40,11 @@ export function Hero() {
           </h1>
 
           <p className="mt-6 text-[clamp(1.35rem,2.6vw,1.9rem)] font-normal leading-snug text-white/90">
-            {profile.headline}
+            {data.headline}
           </p>
 
           <ul className="mt-5 flex flex-wrap items-center gap-x-3 gap-y-1 text-[15.5px] text-fog" aria-label="Focus areas">
-            {profile.subtitle.map((s, i) => (
+            {subtitle.map((s, i) => (
               <li key={s} className="flex items-center gap-3">
                 {i > 0 && <span className="size-1 rounded-full bg-sky/60" aria-hidden="true" />}
                 {s}
@@ -51,29 +53,38 @@ export function Hero() {
           </ul>
 
           <div className="mt-10 flex flex-wrap gap-3">
-            <LinkButton href="#projects" variant="primary" trailingIcon={<ArrowDown className="size-4" />}>
-              Explore Projects
-            </LinkButton>
-            <LinkButton href={profile.links.github} external icon={<GitHubIcon />} placeholderLabel="GitHub link coming soon">
-              GitHub
-            </LinkButton>
-            <LinkButton href={profile.links.linkedin} external icon={<LinkedInIcon />} placeholderLabel="LinkedIn link coming soon">
-              LinkedIn
-            </LinkButton>
+            {projectsAnchor && data.primaryButtonLabel?.trim() && (
+              <LinkButton href={projectsAnchor} variant="primary" trailingIcon={<ArrowDown className="size-4" />}>
+                {data.primaryButtonLabel}
+              </LinkButton>
+            )}
+            {data.showGithubButton !== false && (
+              <LinkButton href={profile.links.github} external icon={<GitHubIcon />} placeholderLabel="GitHub link coming soon">
+                GitHub
+              </LinkButton>
+            )}
+            {data.showLinkedinButton !== false && (
+              <LinkButton href={profile.links.linkedin} external icon={<LinkedInIcon />} placeholderLabel="LinkedIn link coming soon">
+                LinkedIn
+              </LinkButton>
+            )}
           </div>
 
-          <p className="mt-8 flex items-center gap-2 text-sm text-fog">
-            <MapPin className="size-4 text-sky" aria-hidden="true" /> {profile.location}
-          </p>
+          {data.showLocation !== false && profile.location && (
+            <p className="mt-8 flex items-center gap-2 text-sm text-fog">
+              <MapPin className="size-4 text-sky" aria-hidden="true" /> {profile.location}
+            </p>
+          )}
         </div>
 
         {/* Featured project strip: the first thing a recruiter can click into */}
+        {featured && (
         <Link
           href={`/projects/${featured.slug}`}
           className="group mt-14 grid max-w-[880px] gap-5 rounded-2xl border border-line bg-ink-900/70 p-5 backdrop-blur-md transition-colors hover:border-sky/40 sm:mt-20 sm:grid-cols-[1fr_auto] sm:items-center sm:p-6"
         >
           <div>
-            <p className="text-[13px] font-medium text-signal">Featured project</p>
+            <p className="text-[13px] font-medium text-signal">{data.featuredLabel}</p>
             <p className="mt-1 text-lg font-medium text-white">{featured.title}</p>
             <dl className="mt-4 grid grid-cols-2 gap-x-6 gap-y-3 sm:grid-cols-4">
               {featured.metrics.map((m) => (
@@ -86,10 +97,11 @@ export function Hero() {
             </dl>
           </div>
           <span className="inline-flex items-center gap-2 text-sm font-medium text-sky">
-            Case study
+            {data.featuredLinkLabel}
             <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" aria-hidden="true" />
           </span>
         </Link>
+        )}
       </div>
     </section>
   );

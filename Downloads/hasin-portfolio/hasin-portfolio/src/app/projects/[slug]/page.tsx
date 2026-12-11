@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { Navbar } from "@/components/Navbar";
+import { SiteNavbar } from "@/components/SiteNavbar";
 import { Footer } from "@/components/Footer";
 import { ProjectDetail } from "@/components/project/ProjectDetail";
 import { getProject, projects } from "@/data/projects";
@@ -8,8 +8,11 @@ import { profile } from "@/data/profile";
 
 export const dynamicParams = false;
 
+// A static site needs at least one project page, so with no projects a placeholder page is built.
+const PLACEHOLDER = "none";
+
 export function generateStaticParams() {
-  return projects.map((p) => ({ slug: p.slug }));
+  return projects.length ? projects.map((p) => ({ slug: p.slug })) : [{ slug: PLACEHOLDER }];
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
@@ -22,10 +25,21 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 export default async function ProjectPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const project = getProject(slug);
+  if (!project && slug === PLACEHOLDER) {
+    return (
+      <>
+        <SiteNavbar base="/" />
+        <main className="container-page grid min-h-[60vh] place-items-center pt-24 text-center">
+          <p className="text-fog">There are no projects to show yet.</p>
+        </main>
+        <Footer />
+      </>
+    );
+  }
   if (!project) notFound();
   return (
     <>
-      <Navbar base="/" />
+      <SiteNavbar base="/" />
       <main>
         <ProjectDetail project={project} />
       </main>

@@ -1,8 +1,9 @@
-import projectsData from "@/content/projects.json";
+import { allSections } from "./site";
+import type { RawProject } from "@/lib/siteTypes";
 
 /*
- * Project content lives in src/content/projects.json, which you can edit from
- * the private /admin page. An empty GitHub or demo link hides that button.
+ * Projects come from the Projects section of src/content/site.json, edited
+ * from the private /admin page. An empty GitHub or demo link hides that button.
  */
 
 export type ThumbnailKind = "traffic" | "classification" | "schedule";
@@ -40,23 +41,26 @@ export type Project = {
   featured?: boolean;
 };
 
-type RawProject = Omit<Project, "links" | "thumbnail"> & {
-  thumbnail: string;
-  links: { github?: string; demo?: string; notebooks?: { label: string; url: string }[] };
-};
-
 const thumbnails: ThumbnailKind[] = ["traffic", "classification", "schedule"];
 
-export const projects: Project[] = (projectsData.items as RawProject[]).map((p) => ({
+const source = allSections.find((x) => x.type === "projects");
+const rawProjects: RawProject[] = source && source.type === "projects" && Array.isArray(source.data.items) ? source.data.items : [];
+
+export const projects: Project[] = rawProjects
+  .filter((p) => p.slug && p.title)
+  .map((p) => ({
   ...p,
+  metrics: p.metrics ?? [],
+  details: p.details ?? [],
+  tech: p.tech ?? [],
   thumbnail: thumbnails.includes(p.thumbnail as ThumbnailKind) ? (p.thumbnail as ThumbnailKind) : "classification",
   pipeline: p.pipeline?.length ? p.pipeline : undefined,
   linkNote: p.linkNote || undefined,
   screenshots: p.screenshots?.length ? p.screenshots : undefined,
   links: {
-    github: p.links.github || false,
-    demo: p.links.demo || false,
-    notebooks: p.links.notebooks?.length ? p.links.notebooks : undefined,
+    github: p.links?.github || false,
+    demo: p.links?.demo || false,
+    notebooks: p.links?.notebooks?.length ? p.links.notebooks : undefined,
   },
 }));
 

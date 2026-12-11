@@ -3,11 +3,18 @@
 import Link from "next/link";
 import { Download, Menu, X } from "lucide-react";
 import { useEffect, useState } from "react";
-import { navItems } from "@/data/content";
-import { profile } from "@/data/profile";
 
-/** `base` is "" on the home page and "/" on project pages so anchors route home. */
-export function Navbar({ base = "" }: { base?: "" | "/" }) {
+type NavProps = {
+  /** "" on the home page and "/" on project pages so anchors route home. */
+  base?: "" | "/";
+  items: { href: string; label: string }[];
+  name: string;
+  initials: string;
+  resume: string | null;
+  resumeLabel: string;
+};
+
+export function Navbar({ base = "", items: navItems, name, initials, resume, resumeLabel }: NavProps) {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
@@ -33,9 +40,9 @@ export function Navbar({ base = "" }: { base?: "" | "/" }) {
       <nav className="container-page flex h-16 items-center justify-between" aria-label="Main">
         <Link href={base || "/"} className="flex items-center gap-2.5 text-white" onClick={() => setOpen(false)}>
           <span className="grid size-8 place-items-center rounded-lg border border-sky/40 bg-ink-850 text-[13px] font-semibold text-sky">
-            HC
+            {initials}
           </span>
-          <span className="font-medium tracking-tight">{profile.name}</span>
+          <span className="font-medium tracking-tight">{name}</span>
         </Link>
 
         <ul className="hidden items-center gap-1 lg:flex">
@@ -52,14 +59,16 @@ export function Navbar({ base = "" }: { base?: "" | "/" }) {
         </ul>
 
         <div className="flex items-center gap-2">
+          {resume && (
           <a
-            href={profile.links.resume}
+            href={resume}
             download=""
             className="hidden h-10 items-center gap-2 rounded-full border border-sky/30 px-4 text-sm font-medium text-white transition-colors hover:border-sky hover:bg-sky/10 sm:inline-flex"
           >
             <Download className="size-4" aria-hidden="true" />
-            Resume
+            {resumeLabel}
           </a>
+          )}
           <button
             type="button"
             className="grid size-11 place-items-center rounded-full text-white hover:bg-white/5 lg:hidden"
@@ -87,11 +96,13 @@ export function Navbar({ base = "" }: { base?: "" | "/" }) {
                 </Link>
               </li>
             ))}
-            <li className="sm:hidden">
-              <a href={profile.links.resume} download="" className="flex h-12 items-center gap-2 text-[17px] text-sky">
-                <Download className="size-4" aria-hidden="true" /> Download resume
-              </a>
-            </li>
+            {resume && (
+              <li className="sm:hidden">
+                <a href={resume} download="" className="flex h-12 items-center gap-2 text-[17px] text-sky">
+                  <Download className="size-4" aria-hidden="true" /> Download resume
+                </a>
+              </li>
+            )}
           </ul>
         </div>
       )}

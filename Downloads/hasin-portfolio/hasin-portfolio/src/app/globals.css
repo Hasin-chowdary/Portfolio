@@ -61,6 +61,11 @@
   h1, h2, h3 { text-wrap: balance; color: white; }
   ::selection { background: rgb(143 211 255 / 0.3); color: white; }
   :focus-visible { outline: 2px solid var(--color-sky); outline-offset: 3px; border-radius: 6px; }
+
+  /* The private editor at /admin uses a light, high-contrast look. */
+  .admin-root h1, .admin-root h2, .admin-root h3 { color: inherit; }
+  .admin-root ::selection { background: #bfdbfe; color: #0f172a; }
+  .admin-root :focus-visible { outline-color: #1d4ed8; }
 }
 
 @layer components {
