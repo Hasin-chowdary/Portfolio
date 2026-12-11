@@ -6,6 +6,7 @@ import { TagList } from "../ui/Tag";
 import { ProjectLinks } from "./ProjectCard";
 import { LinkButton } from "../ui/LinkButton";
 import { ScreenshotCarousel } from "./ScreenshotCarousel";
+import { ArchitectureBlock, MetricsBlock, TechGroupsBlock, splitLabel } from "./ProjectSections";
 
 export function ProjectDetail({ project }: { project: Project }) {
   const idx = projects.findIndex((p) => p.slug === project.slug);
@@ -39,7 +40,7 @@ export function ProjectDetail({ project }: { project: Project }) {
         {project.caseStudy && project.caseStudy.length > 0 && (
           <div className="mt-12 space-y-12">
             {project.caseStudy.map((c, i) => (
-              <section key={i} aria-labelledby={`case-${i}`} className={c.image ? "grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-12" : "max-w-3xl"}>
+              <section key={i} aria-labelledby={`case-${i}`} className={c.image ? "grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-12" : /^###\s/m.test(c.body) ? undefined : "max-w-3xl"}>
                 <div>
                   <h2 id={`case-${i}`} className="text-2xl font-light">
                     {c.heading}
@@ -69,16 +70,7 @@ export function ProjectDetail({ project }: { project: Project }) {
           </>
         )}
 
-        {project.metrics.length > 0 && (
-        <dl className={`mt-12 grid gap-px overflow-hidden rounded-2xl border border-line bg-line grid-cols-2 ${project.metrics.length > 3 ? "lg:grid-cols-4" : "lg:grid-cols-3"}`}>
-          {project.metrics.map((m) => (
-            <div key={m.label} className="flex flex-col-reverse bg-ink-850 p-5 sm:p-6">
-              <dt className="mt-1 text-sm text-fog">{m.label}</dt>
-              <dd className="text-[clamp(1.5rem,3vw,2.2rem)] font-light whitespace-nowrap text-white">{m.value}</dd>
-            </div>
-          ))}
-        </dl>
-        )}
+        <MetricsBlock metrics={project.metrics} />
 
         {project.pipeline && (
           <section className="mt-16" aria-labelledby="pipeline">
@@ -100,6 +92,11 @@ export function ProjectDetail({ project }: { project: Project }) {
           </section>
         )}
 
+        {project.architecture && <ArchitectureBlock architecture={project.architecture} />}
+
+        {project.techGroups && project.techGroups.length > 0 && <TechGroupsBlock groups={project.techGroups} />}
+
+        {(built.length > 0 || !project.techGroups?.length) && (
         <div className="mt-16 grid gap-12 lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)]">
           {built.length > 0 && (
           <section aria-labelledby="built">
@@ -114,13 +111,16 @@ export function ProjectDetail({ project }: { project: Project }) {
             </ul>
           </section>
           )}
+          {!project.techGroups?.length && (
           <aside aria-labelledby="stack" className={built.length > 0 ? "" : "lg:col-span-2"}>
             <div className="panel p-6">
               <h2 id="stack" className="text-lg font-medium">Tech stack</h2>
               <TagList items={project.tech} className="mt-4" />
             </div>
           </aside>
+          )}
         </div>
+        )}
 
 
         {next && (
@@ -140,29 +140,59 @@ export function ProjectDetail({ project }: { project: Project }) {
   );
 }
 
+function CaseBody({ text }: { text: string }) {
+  // Lines starting with "### " begin a card; text before the first card is the introduction.
+  const parts = text.split(/^###\s+/m);
+  const intro = parts[0];
+  const cards = parts.slice(1).map((p) => {
+    const nl = p.indexOf("\n");
+    return { title: (nl === -1 ? p : p.slice(0, nl)).trim(), body: nl === -1 ? "" : p.slice(nl + 1) };
+  });
+  return (
+    <>
+      {intro.trim() && (
+        <div className={cards.length ? "max-w-3xl" : undefined}>
+          <TextBlocks text={intro} />
+        </div>
+      )}
+      {cards.length > 0 && (
+        <div className="mt-6 grid gap-4 md:grid-cols-2 md:[&>*:last-child:nth-child(odd)]:col-span-2">
+          {cards.map((c) => (
+            <section key={c.title} className="panel p-6" aria-label={c.title}>
+              <h3 className="text-lg font-medium text-white">{c.title}</h3>
+              <TextBlocks text={c.body} small />
+            </section>
+          ))}
+        </div>
+      )}
+    </>
+  );
+}
+
 /**
- * Case-study text from the editor. A blank line starts a new paragraph, and lines that start with
+ * Plain text from the editor. A blank line starts a new paragraph, and lines that start with
  * "- " become a bullet list. In a bullet, words before the first colon are shown in bold.
  */
-function CaseBody({ text }: { text: string }) {
+function TextBlocks({ text, small = false }: { text: string; small?: boolean }) {
   const blocks = text.split(/\n\s*\n/).map((b) => b.trim()).filter(Boolean);
+  if (!blocks.length) return null;
   return (
-    <div className="mt-4 space-y-4 text-[16.5px] leading-relaxed text-mist">
+    <div className={`${small ? "mt-3 space-y-3 text-[15px]" : "mt-4 space-y-4 text-[16.5px]"} leading-relaxed text-mist`}>
       {blocks.map((b, i) => {
         const lines = b.split("\n");
         if (lines.every((l) => /^\s*[-•]\s+/.test(l))) {
           return (
-            <ul key={i} className="space-y-2.5">
+            <ul key={i} className={small ? "space-y-2" : "space-y-2.5"}>
               {lines.map((l, j) => {
                 const item = l.replace(/^\s*[-•]\s+/, "");
-                const m = item.match(/^([^:]{2,48}):\s+(.+)$/);
+                const [name, detail] = splitLabel(item);
                 return (
                   <li key={j} className="flex gap-3">
                     <Check className="mt-1.5 size-4 shrink-0 text-sky" aria-hidden="true" />
                     <span>
-                      {m ? (
+                      {detail ? (
                         <>
-                          <strong className="font-medium text-white">{m[1]}:</strong> {m[2]}
+                          <strong className="font-medium text-white">{name}:</strong> {detail}
                         </>
                       ) : (
                         item

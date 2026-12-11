@@ -13,7 +13,7 @@ export function ProjectLinks({ project, size = "sm" }: { project: Project; size?
   return (
     <>
       {shots.length > 0 && (
-        <PhotoGallery photos={shots} title={project.shortTitle} label={`Screenshots (${shots.length})`} compact={size === "sm"} />
+        <PhotoGallery photos={shots} title={project.shortTitle} label={`Screenshots (${shots.length})`} size={size} />
       )}
       {github !== false && (
         <LinkButton href={github} external size={size} icon={<GitHubIcon />} placeholderLabel="Repository link coming soon">
@@ -69,7 +69,7 @@ export function ProjectCard({ project, featured = false }: { project: Project; f
 
         {featured && (
           <dl className="mt-6 grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-line bg-line">
-            {project.metrics.map((m) => (
+            {project.metrics.slice(0, 4).map((m) => (
               <div key={m.label} className="flex flex-col-reverse bg-ink-850 p-4">
                 <dt className="mt-0.5 text-[13px] text-fog">{m.label}</dt>
                 <dd className="text-2xl font-light whitespace-nowrap text-white">{m.value}</dd>

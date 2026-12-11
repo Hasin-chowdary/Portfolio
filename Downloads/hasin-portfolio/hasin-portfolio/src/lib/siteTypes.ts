@@ -60,7 +60,8 @@ export type RawProject = {
   description: string;
   thumbnail: string;
   featured: boolean;
-  metrics: { value: string; label: string }[];
+  /** group: optional heading that metrics are gathered under, e.g. "Original study". */
+  metrics: { value: string; label: string; group?: string }[];
   details: string[];
   pipeline: { step: string; note: string }[];
   tech: string[];
@@ -71,6 +72,10 @@ export type RawProject = {
   caseStudy?: { heading: string; body: string; image?: string; imageAlt?: string }[];
   /** Optional recorded walkthrough (YouTube, Loom, Drive…). */
   videoUrl?: string;
+  /** Optional architecture diagram: a main flow of steps plus supporting component groups. */
+  architecture?: { heading?: string; lede?: string; flow: string[]; groups: { title: string; items: string[] }[] };
+  /** Optional tech stack grouped by area. When empty, the plain tech list is shown. */
+  techGroups?: { name: string; items: string[] }[];
 };
 
 export type ProjectsData = { items: RawProject[] };

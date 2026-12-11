@@ -104,12 +104,15 @@ export function PhotoGallery({
   title,
   label,
   compact = false,
+  size,
 }: {
   photos: Photo[];
   title: string;
   /** Button text. Defaults to "View photos (n)". */
   label?: string;
   compact?: boolean;
+  /** Match the height of the neighbouring link buttons (sm or md). */
+  size?: "sm" | "md";
 }) {
   const [index, setIndex] = useState<number | null>(null);
   const triggerRef = useRef<HTMLButtonElement>(null);
@@ -125,7 +128,7 @@ export function PhotoGallery({
         type="button"
         onClick={() => setIndex(0)}
         className={`inline-flex items-center gap-2 rounded-full border border-sky/30 font-medium text-white transition-colors hover:border-sky hover:bg-sky/10 ${
-          compact ? "h-9 px-3.5 text-[13px]" : "mt-4 h-10 px-4 text-sm"
+          size === "md" ? "h-12 px-6 text-[15px]" : size === "sm" ? "h-10 px-4 text-sm" : compact ? "h-9 px-3.5 text-[13px]" : "mt-4 h-10 px-4 text-sm"
         }`}
       >
         <Images className="size-4 text-sky" aria-hidden="true" />

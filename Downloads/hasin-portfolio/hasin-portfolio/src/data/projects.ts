@@ -9,12 +9,14 @@ import type { RawProject } from "@/lib/siteTypes";
 
 export type ThumbnailKind = "traffic" | "classification" | "schedule";
 
-export type Metric = { value: string; label: string };
+export type Metric = { value: string; label: string; group?: string };
 
 export type Project = {
   category?: string;
   caseStudy?: { heading: string; body: string; image?: string; imageAlt?: string }[];
   videoUrl?: string;
+  architecture?: { heading?: string; lede?: string; flow: string[]; groups: { title: string; items: string[] }[] };
+  techGroups?: { name: string; items: string[] }[];
   slug: string;
   title: string;
   shortTitle: string;
@@ -45,6 +47,16 @@ export type Project = {
   featured?: boolean;
 };
 
+function cleanArchitecture(a: RawProject["architecture"]): Project["architecture"] {
+  if (!a) return undefined;
+  const flow = (a.flow ?? []).filter((s) => s.trim());
+  const groups = (a.groups ?? [])
+    .map((g) => ({ title: g.title?.trim() ?? "", items: (g.items ?? []).filter((s) => s.trim()) }))
+    .filter((g) => g.title || g.items.length);
+  if (!flow.length && !groups.length) return undefined;
+  return { heading: a.heading?.trim() || undefined, lede: a.lede?.trim() || undefined, flow, groups };
+}
+
 const thumbnails: ThumbnailKind[] = ["traffic", "classification", "schedule"];
 
 const source = allSections.find((x) => x.type === "projects");
@@ -64,6 +76,10 @@ export const projects: Project[] = rawProjects
   category: p.category?.trim() || undefined,
   caseStudy: (p.caseStudy ?? []).filter((c) => c.heading?.trim() || c.body?.trim()),
   videoUrl: p.videoUrl?.trim() || undefined,
+  architecture: cleanArchitecture(p.architecture),
+  techGroups: (p.techGroups ?? [])
+    .map((g) => ({ name: g.name?.trim() ?? "", items: (g.items ?? []).filter((t) => t.trim()) }))
+    .filter((g) => g.name && g.items.length),
   links: {
     github: p.links?.github || false,
     demo: p.links?.demo || false,

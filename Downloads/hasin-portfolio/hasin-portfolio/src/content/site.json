@@ -216,33 +216,77 @@
             "slug": "smart-traffic-prediction-hyderabad",
             "title": "Smart Traffic Prediction and Route Intelligence for Hyderabad",
             "shortTitle": "Smart Traffic Prediction",
-            "tagline": "City-scale traffic forecasting and predictive routing",
-            "description": "An end-to-end traffic forecasting platform covering 16,242 road segments across approximately 7,200 km², built on a self-collected dataset because no public one existed.",
+            "tagline": "City-scale traffic intelligence platform",
+            "description": "An end-to-end traffic intelligence platform for Hyderabad: live traffic collection on 16,242 road segments across ~7,200 km², 15–60 minute forecasting, predictive routing, a Gemini-powered AI assistant and operational monitoring, all built on a self-collected dataset.",
             "thumbnail": "traffic",
             "featured": true,
             "metrics": [
               {
                 "value": "16,242",
-                "label": "road segments"
+                "label": "road segments monitored",
+                "group": "Original study · Aug–Sep 2026"
               },
               {
                 "value": "~7,200 km²",
-                "label": "area covered"
-              },
-              {
-                "value": "2.70 km/h",
-                "label": "MAE, 15–60 min horizons"
+                "label": "area covered",
+                "group": "Original study · Aug–Sep 2026"
               },
               {
                 "value": "11",
-                "label": "models benchmarked"
+                "label": "forecasting models benchmarked",
+                "group": "Original study · Aug–Sep 2026"
+              },
+              {
+                "value": "2.70 km/h",
+                "label": "held-out MAE of the deployed LSTM, 15–60 min (4.15 on roads whose speed changed)",
+                "group": "Original study · Aug–Sep 2026"
+              },
+              {
+                "value": "23 days",
+                "label": "of self-collected live traffic data",
+                "group": "Original study · Aug–Sep 2026"
+              },
+              {
+                "value": "2,443",
+                "label": "of 2,500 daily API requests used",
+                "group": "Original study · Aug–Sep 2026"
+              },
+              {
+                "value": "75%",
+                "label": "of road segments map-matched",
+                "group": "Original study · Aug–Sep 2026"
+              },
+              {
+                "value": "3.0 m",
+                "label": "mean map-matching offset",
+                "group": "Original study · Aug–Sep 2026"
+              },
+              {
+                "value": "6",
+                "label": "public portal sections",
+                "group": "Platform enhancement · Dec 2026"
+              },
+              {
+                "value": "5",
+                "label": "admin portal sections",
+                "group": "Platform enhancement · Dec 2026"
+              },
+              {
+                "value": "5",
+                "label": "LangGraph agents",
+                "group": "Platform enhancement · Dec 2026"
+              },
+              {
+                "value": "196",
+                "label": "automated tests passing",
+                "group": "Platform enhancement · Dec 2026"
               }
             ],
             "details": [],
             "pipeline": [
               {
                 "step": "Collect",
-                "note": "23 days of live data on a 2,500 req/day budget"
+                "note": "23 days of live TomTom data on a 2,500 requests/day budget"
               },
               {
                 "step": "Map-match",
@@ -250,29 +294,30 @@
               },
               {
                 "step": "Benchmark",
-                "note": "11 models from XGBoost to STGCN and DCRNN"
+                "note": "11 models, from baselines to STGCN and DCRNN"
               },
               {
                 "step": "Forecast",
-                "note": "LSTM, 2.70 km/h MAE over 15–60 min"
+                "note": "LSTM in production, 15–60 min ahead"
               },
               {
                 "step": "Route",
-                "note": "Forecast-aware Dijkstra routing"
+                "note": "Forecast-aware, multi-objective routing"
               },
               {
                 "step": "Serve",
-                "note": "FastAPI + Leaflet dashboard"
+                "note": "FastAPI backend with a web portal"
               }
             ],
             "tech": [
               "Python",
-              "Scikit-learn",
-              "XGBoost",
               "PyTorch",
+              "XGBoost",
               "FastAPI",
-              "GeoPandas",
-              "NetworkX",
+              "PostGIS",
+              "LangGraph",
+              "MLflow",
+              "React",
               "Leaflet"
             ],
             "links": {
@@ -280,7 +325,7 @@
               "demo": "",
               "notebooks": []
             },
-            "linkNote": "Self-hosted via Cloudflare Tunnel, so there's no fixed public demo URL.",
+            "linkNote": "Self-hosted via Cloudflare Tunnel, so there's no permanent public demo URL.",
             "screenshots": [
               {
                 "src": "/projects/traffic/network-overview.jpg",
@@ -311,21 +356,127 @@
             "caseStudy": [
               {
                 "heading": "The problem",
-                "body": "Traffic in fast-growing cities like Hyderabad changes quickly, and most navigation apps choose routes using only current conditions. A route that looks best when you leave can become congested during the journey.\n\nThere was also no accessible, city-scale historical traffic dataset for Hyderabad, which made it hard to build and test reliable forecasting models.\n\n- Unpredictable congestion: conditions shift quickly from one road segment to the next.\n- No look-ahead: current traffic alone cannot show how roads will change over the next 15–60 minutes.\n- Weaker route choices: a route picked on present conditions can run into growing congestion on the way.\n- No usable dataset: there was no suitable city-scale dataset to train and benchmark models.\n- No network-wide view: following congestion across thousands of road segments needs one place to monitor it.\n\nThe missing piece was a single system that collects traffic data, predicts how roads will change and uses those predictions to plan routes.",
+                "body": "Traffic in fast-growing cities like Hyderabad changes quickly, and most navigation apps choose routes using only current conditions. A route that looks best when you leave can become congested during the journey.\n\nBuilding something better ran into a data problem too: there was no accessible, city-scale historical traffic dataset for Hyderabad to train and test forecasting models on.\n\n- Unpredictable congestion: conditions shift quickly from one road segment to the next.\n- Navigation on current traffic only: present conditions cannot show how roads will change over the next 15–60 minutes, so a route can run into growing congestion on the way.\n- No accessible historical dataset: traffic services report only what is happening now, so every hour of history had to be collected.\n- A connected network: a jam on one road slows the roads that feed into it, so forecasting has to work across thousands of interconnected segments.\n- No single platform: there was no one place that brought together live traffic, forecasts, alerts and route intelligence for the city.\n\nThe missing piece was one system that collects traffic data, predicts how roads will change, and turns those predictions into alerts, routes and answers people can use.",
                 "image": "",
                 "imageAlt": ""
               },
               {
                 "heading": "My solution",
-                "body": "An end-to-end traffic forecasting and predictive routing platform covering 16,242 road segments across about 7,200 km². Because no suitable dataset existed, I built my own collection pipeline first.\n\n- Own dataset: a self-collecting pipeline gathered 23 days of live traffic observations within a 2,500 requests/day API budget.\n- Road mapping: bearing-constrained map matching links observations to road segments, with 75% coverage at a 3.0 m offset.\n- Model benchmarking: 11 classical and deep learning models, including LSTM, GRU, GCN, GAT, STGCN and DCRNN, compared on held-out days.\n- Forecasting: the deployed LSTM model reaches 2.70 km/h MAE across 15–60 minute horizons.\n- Forecast-aware routing: forecasts feed a Dijkstra-based routing engine, so routes are planned on predicted traffic, not only current traffic.\n- Dashboard: a FastAPI and Leaflet interface for live congestion monitoring, traffic forecasts, road-level detail and turn-by-turn routing.\n\nThe platform moves from showing congestion as it is now to anticipating it, and uses that to support better route decisions.",
+                "body": "I built the platform in two stages. The original project (August–September 2026) collected the data, benchmarked the forecasting models and served forecasts and routes in a live portal. The December 2026 enhancement turned it into a full platform: a public portal for commuters with six sections, and a separate, password-protected admin portal for operations.\n\n### Live traffic intelligence\n- Live speeds from the TomTom Traffic API, collected within a 2,500 requests/day budget by checking the city core every 15 minutes at busy hours and the wider region less often.\n- 16,242 road segments monitored, each judged against its own free-flow speed rather than one fixed threshold.\n- An interactive Hyderabad traffic map with area filters and road-level details.\n\n### Traffic forecasting\n- Forecasts 15, 30, 45 and 60 minutes ahead for every monitored segment.\n- 11 classical and deep learning models benchmarked on held-out days; an LSTM serves forecasts in production.\n- Predicted map layers for each horizon, clearly labelled and kept separate from observed traffic.\n\n### Predictive route planning\n- Routes planned on forecast traffic, not only current traffic, with turn-by-turn directions.\n- Fastest, shortest, eco-friendly and balanced options for car, motorcycle or bicycle.\n- Congestion and alerts along each route, and the expected travel time if you leave in 15 to 60 minutes.\n- Road sections reported closed are avoided whenever another road exists.\n- Estimated fuel use and CO₂ for every route option.\n\n### Traffic alerts\n- A public section for sudden slowdowns, unusually slow traffic, high-emission estimates and road closures reported by TomTom.\n- Critical, Warning and Information severity levels, with filters by type and status.\n- Each alert shows the road, a plain description, a recommended action and a one-click alternative route.\n\n### AI traffic assistant\n- A Gemini-powered chat for questions about traffic, routes, predictions, sustainability, alerts and areas, such as \"traffic in Ameerpet\".\n- Understands follow-ups like \"What about by motorcycle?\" using the previous trip or area.\n- Answers with maps and tables where useful.\n- Backend tools supply every fact; Gemini only plans and words the answer, and an answer containing a number that is not in the data is replaced by a template answer.\n\n### Sustainability intelligence\n- A speed-dependent fuel and CO₂ model using published emission factors.\n- Route-wise comparison of CO₂, time and distance against the fastest route, with plain-language insights.\n- All fuel and CO₂ figures are estimates, not measurements.\n\n### Administrator portal\nA separate, password-protected portal for operations, apart from the public commuter portal.\n\n- Operations: API, database, worker and collector health, uptime, jobs and API usage against limits.\n- Alert management: full alert history with severity, agent decisions and a manual Resolve action.\n- Model monitoring: MLflow experiment and accuracy tracking, and Evidently data drift reports.\n- Forecast details: the production model compared with the benchmark models.\n- Agent management: agent runs, tool calls, errors, retries and latency.",
                 "image": "",
                 "imageAlt": ""
               },
               {
                 "heading": "Key innovation",
-                "body": "The project brings three things into one platform: a self-collected city-scale dataset, a comparison of many forecasting models, and routing that uses those forecasts.\n\nA typical traffic app shows current road conditions. This platform estimates how congestion is likely to change and plans routes around it. Building the dataset from scratch was itself a data engineering problem the project had to solve.\n\nIt combines:\n\n- City-scale traffic data engineering\n- Geospatial data processing\n- Machine learning and deep learning\n- Short-term traffic forecasting\n- Predictive graph-based route optimization\n- Real-time traffic visualization",
+                "body": "The innovation is in the combination: self-collected city-scale traffic data, a fair comparison of many forecasting models, routing that uses those forecasts, and an AI-powered platform built around them. A typical traffic app shows current conditions; this one estimates how congestion is likely to change and acts on it.\n\n### 1. Self-collecting city-scale dataset\nNo historical traffic data could be downloaded, so a collector built the dataset one round at a time: 23 days of live observations using 2,443 of 2,500 daily API requests, spending the budget where traffic changes fastest.\n\n### 2. Bearing-constrained map matching\nTraffic shapes arrive without road names, so each one is matched to OpenStreetMap roads by position and direction. The direction check keeps the two sides of a divided road apart: 75% of segments matched at a 3.0 m mean offset.\n\n### 3. Benchmarking 11 forecasting models\nBaselines, linear, tree, sequence and graph models were trained on the same data and scored on whole held-out days, on the roads whose speed actually changed. The top five (LSTM, GRU, STGCN, XGBoost and random forest) were within 0.08 km/h of each other, and the graph models did not measurably beat models using each road's own history.\n\n### 4. Forecast-aware multi-objective routing\nA NetworkX route search weighs time, distance, fuel and CO₂ using live or predicted speeds, so routes are chosen for the traffic expected on the way.\n\n### 5. LangGraph multi-agent architecture\nA coordinator hands work to Traffic, Route, Energy, Sustainability and Monitoring agents, with a rule-based fallback when the language model is unavailable.\n\n### 6. Gemini-powered traffic assistant\nCommuters ask questions in plain language. Backend tools supply every fact and Gemini plans and words the reply, so the assistant cannot state numbers that are not in the data.\n\n### 7. Model monitoring and drift detection\nMLflow tracks model versions and accuracy, and Evidently checks incoming traffic data for drift, so forecast quality can be watched after deployment.\n\n### 8. Public alerts and an operations dashboard\nCommuters see plain-language alerts with alternatives, while administrators see the full alert history, the agents' decisions and system health in a separate portal.",
                 "image": "",
                 "imageAlt": ""
+              }
+            ],
+            "architecture": {
+              "heading": "Extended platform architecture",
+              "lede": "The December 2026 enhancement built a larger platform around the original pipeline. Data flows through the main path below; the supporting components work alongside it through the backend APIs.",
+              "flow": [
+                "Traffic data collection: TomTom Traffic API",
+                "Geospatial processing: OSMnx road graph, map matching",
+                "Traffic database: PostgreSQL with PostGIS",
+                "Forecasting engine: LSTM, 15–60 min ahead",
+                "Route optimization: time, distance, fuel, CO₂",
+                "Backend APIs: FastAPI",
+                "Public traffic intelligence portal: React and Leaflet"
+              ],
+              "groups": [
+                {
+                  "title": "LangGraph agent coordinator",
+                  "items": [
+                    "Traffic agent",
+                    "Route agent",
+                    "Energy agent",
+                    "Sustainability agent",
+                    "Monitoring agent"
+                  ]
+                },
+                {
+                  "title": "MLOps",
+                  "items": [
+                    "MLflow: model tracking and registry",
+                    "Evidently: data drift monitoring"
+                  ]
+                },
+                {
+                  "title": "Conversational AI",
+                  "items": [
+                    "Gemini: plans and words answers",
+                    "Backend tools: supply every fact and number"
+                  ]
+                },
+                {
+                  "title": "Admin portal",
+                  "items": [
+                    "Operations and alert management",
+                    "Model monitoring and forecast details",
+                    "Agent monitoring"
+                  ]
+                }
+              ]
+            },
+            "techGroups": [
+              {
+                "name": "Machine learning and deep learning",
+                "items": [
+                  "Python",
+                  "PyTorch",
+                  "Scikit-learn",
+                  "XGBoost"
+                ]
+              },
+              {
+                "name": "Geospatial and routing",
+                "items": [
+                  "GeoPandas",
+                  "NetworkX",
+                  "OpenStreetMap",
+                  "OSMnx"
+                ]
+              },
+              {
+                "name": "Backend",
+                "items": [
+                  "FastAPI",
+                  "PostgreSQL",
+                  "PostGIS"
+                ]
+              },
+              {
+                "name": "AI and multi-agent systems",
+                "items": [
+                  "LangGraph",
+                  "Google Gemini"
+                ]
+              },
+              {
+                "name": "MLOps and monitoring",
+                "items": [
+                  "MLflow",
+                  "Evidently"
+                ]
+              },
+              {
+                "name": "Frontend and visualization",
+                "items": [
+                  "React",
+                  "TypeScript",
+                  "Leaflet",
+                  "Tailwind CSS"
+                ]
+              },
+              {
+                "name": "Infrastructure",
+                "items": [
+                  "Docker",
+                  "Docker Compose",
+                  "Cloudflare Tunnel"
+                ]
               }
             ]
           },
