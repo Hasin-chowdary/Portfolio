@@ -314,10 +314,9 @@
               "PyTorch",
               "XGBoost",
               "FastAPI",
-              "PostGIS",
+              "GeoPandas",
               "LangGraph",
               "MLflow",
-              "React",
               "Leaflet"
             ],
             "links": {
@@ -454,11 +453,10 @@
               "flow": [
                 "Traffic data collection: TomTom Traffic API",
                 "Geospatial processing: OSMnx road graph, map matching",
-                "Traffic database: PostgreSQL with PostGIS",
                 "Forecasting engine: LSTM, 15–60 min ahead",
                 "Route optimization: time, distance, fuel, CO₂",
                 "Backend APIs: FastAPI",
-                "Public traffic intelligence portal: React and Leaflet"
+                "Public traffic intelligence portal: Leaflet maps"
               ],
               "groups": [
                 {
@@ -515,11 +513,11 @@
                 ]
               },
               {
-                "name": "Backend",
+                "name": "APIs and map visualization",
                 "items": [
                   "FastAPI",
-                  "PostgreSQL",
-                  "PostGIS"
+                  "TypeScript",
+                  "Leaflet"
                 ]
               },
               {
@@ -534,15 +532,6 @@
                 "items": [
                   "MLflow",
                   "Evidently"
-                ]
-              },
-              {
-                "name": "Frontend and visualization",
-                "items": [
-                  "React",
-                  "TypeScript",
-                  "Leaflet",
-                  "Tailwind CSS"
                 ]
               },
               {

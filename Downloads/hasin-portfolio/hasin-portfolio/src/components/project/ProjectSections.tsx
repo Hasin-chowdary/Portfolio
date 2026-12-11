@@ -1,4 +1,4 @@
-import { ArrowDown, ArrowRight } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import type { Project, Metric } from "@/data/projects";
 import { TagList } from "../ui/Tag";
 
@@ -8,7 +8,11 @@ export function splitLabel(text: string): [string, string] {
   return m ? [m[1], m[2]] : [text, ""];
 }
 
-const lgCols = (n: number) => (n >= 4 ? "lg:grid-cols-4" : n === 3 ? "lg:grid-cols-3" : "lg:grid-cols-2");
+// Six items read better as two rows of three than as four plus two.
+const flowCols = (n: number) =>
+  ({ 1: "lg:grid-cols-1", 2: "lg:grid-cols-2", 3: "lg:grid-cols-3", 4: "lg:grid-cols-4", 5: "lg:grid-cols-5" } as Record<number, string>)[n] ?? "lg:grid-cols-6";
+
+const lgCols = (n: number) => (n === 3 || n === 6 ? "lg:grid-cols-3" : n >= 4 ? "lg:grid-cols-4" : "lg:grid-cols-2");
 
 /**
  * Key numbers. Without groups this is the original joined strip; with groups each group gets
@@ -70,22 +74,19 @@ export function ArchitectureBlock({ architecture }: { architecture: NonNullable<
       {lede && <p className="mt-3 max-w-3xl text-[16.5px] leading-relaxed text-mist">{lede}</p>}
 
       {flow.length > 0 && (
-        <ol className="mt-6 flex flex-col items-stretch gap-2 lg:flex-row lg:items-stretch lg:gap-0" aria-label="Main data flow">
+        // Same card grid as "How it fits together", so the two rows of steps line up.
+        <ol className={`mt-6 grid gap-3 sm:grid-cols-2 ${flowCols(flow.length)}`} aria-label="Main data flow">
           {flow.map((step, i) => {
             const [name, detail] = splitLabel(step);
             const last = i === flow.length - 1;
             return (
-              <li key={step} className="flex flex-col items-center lg:flex-1 lg:flex-row">
-                <div className={`w-full rounded-xl border p-4 text-center lg:h-full ${last ? "border-sky/50 bg-sky/10" : "border-line bg-ink-850"}`}>
-                  <p className="text-[14.5px] font-medium leading-snug text-white">{name}</p>
-                  {detail && <p className="mt-1 text-[12.5px] leading-snug text-fog">{detail}</p>}
+              <li key={step} className={`panel relative p-5 ${last ? "border-sky/50 bg-sky/10" : ""}`}>
+                <div className="flex items-start gap-2">
+                  <span className="mt-2 size-2 shrink-0 rounded-full bg-sky" aria-hidden="true" />
+                  <h3 className="font-medium leading-snug">{name}</h3>
+                  {!last && <ArrowRight className="ml-auto mt-1 hidden size-4 shrink-0 text-fog lg:block" aria-hidden="true" />}
                 </div>
-                {!last && (
-                  <>
-                    <ArrowDown className="my-1 size-4 shrink-0 text-sky lg:hidden" aria-hidden="true" />
-                    <ArrowRight className="mx-1 hidden size-4 shrink-0 text-sky lg:block" aria-hidden="true" />
-                  </>
-                )}
+                {detail && <p className="mt-2 text-sm leading-relaxed text-fog">{detail}</p>}
               </li>
             );
           })}
