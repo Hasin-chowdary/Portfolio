@@ -3,7 +3,7 @@
     "name": "Hasin Chowdary",
     "initials": "HC",
     "role": "Data Science undergraduate · aspiring AI/ML Engineer",
-    "location": "Narsapur, Hyderabad, Telangana",
+    "location": "Hyderabad, Telangana",
     "email": "saihasinchowdarygudapati@gmail.com",
     "formEndpoint": "https://formspree.io/f/xeakeprp",
     "links": {
@@ -76,7 +76,8 @@
           "Deep Learning",
           "NLP",
           "LLMs",
-          "RAG"
+          "RAG",
+          "AI Agents"
         ]
       }
     },
@@ -87,19 +88,9 @@
       "navLabel": "Skills",
       "kicker": "Technical skills",
       "title": "Tools I build with",
-      "lede": "Grouped by area, from programming and modelling to deployment and core computer science.",
+      "lede": "Grouped by area, from modelling to deployment, programming and core computer science.",
       "data": {
         "groups": [
-          {
-            "title": "Programming Languages",
-            "icon": "Code2",
-            "wide": true,
-            "items": [
-              "Python",
-              "C++",
-              "SQL"
-            ]
-          },
           {
             "title": "Machine Learning",
             "icon": "BrainCircuit",
@@ -186,6 +177,16 @@
               "GitHub",
               "Jupyter Notebook",
               "Google Colab"
+            ]
+          },
+          {
+            "title": "Programming Languages",
+            "icon": "Code2",
+            "wide": true,
+            "items": [
+              "Python",
+              "C++",
+              "SQL"
             ]
           },
           {
@@ -729,13 +730,6 @@
                 "caption": "Introduction to Deep Learning, completed January 22, 2026"
               }
             ],
-            "verifyUrl": ""
-          },
-          {
-            "name": "Complete Data Science, Machine Learning, DL, NLP Bootcamp",
-            "issuer": "Krish Naik · Udemy · 101.5 hours",
-            "date": "Aug 2026",
-            "proof": [],
             "verifyUrl": ""
           }
         ]

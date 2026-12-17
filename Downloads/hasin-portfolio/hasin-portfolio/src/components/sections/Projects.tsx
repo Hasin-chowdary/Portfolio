@@ -24,13 +24,17 @@ export function Projects({ shell }: { shell: SectionShell }) {
           </div>
         )}
         <div className="mt-6 grid gap-6 md:grid-cols-2">
-          {rest.map((p, i) => (
-            <div key={p.slug} data-category={cat(p.category)}>
+          {rest.map((p, i) => {
+            // A last card with no neighbour fills the row, lined up with the flagship card above.
+            const wide = i === rest.length - 1 && i % 2 === 0;
+            return (
+            <div key={p.slug} data-category={cat(p.category)} className={wide ? "md:col-span-2" : undefined}>
               <Reveal delay={i * 100} className="h-full">
-                <ProjectCard project={p} />
+                <ProjectCard project={p} wide={wide} />
               </Reveal>
             </div>
-          ))}
+            );
+          })}
         </div>
       </div>
     </section>

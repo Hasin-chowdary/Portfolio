@@ -2,6 +2,7 @@
 
 import { ChevronLeft, ChevronRight, Images, Maximize2, X } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 
 export type Photo = { src: string; alt: string; caption: string; srcSet?: string };
 
@@ -42,7 +43,8 @@ function Lightbox({
   }, [onClose, step]);
 
   const photo = photos[index];
-  return (
+  // Rendered on <body>: inside a card, the card's hover lift would become the viewer's frame and make it jump.
+  return createPortal(
     <div
       role="dialog"
       aria-modal="true"
@@ -94,7 +96,8 @@ function Lightbox({
       </div>
 
       <p className="container-page shrink-0 py-5 text-center text-[15px] text-mist">{photo.caption}</p>
-    </div>
+    </div>,
+    document.body,
   );
 }
 

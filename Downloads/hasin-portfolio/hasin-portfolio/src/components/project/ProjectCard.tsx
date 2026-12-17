@@ -40,13 +40,13 @@ export function ProjectLinks({ project, size = "sm" }: { project: Project; size?
   );
 }
 
-export function ProjectCard({ project, featured = false }: { project: Project; featured?: boolean }) {
+export function ProjectCard({ project, featured = false, wide = false }: { project: Project; featured?: boolean; wide?: boolean }) {
   const href = `/projects/${project.slug}`;
 
   return (
     <article
       className={`group panel relative flex h-full flex-col overflow-hidden transition-all duration-300 hover:-translate-y-1 hover:border-sky/40 hover:shadow-[0_30px_80px_-40px_rgba(143,211,255,0.45)] ${
-        featured ? "lg:grid lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)]" : ""
+        featured || wide ? "lg:grid lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)]" : ""
       }`}
     >
       <Link href={href} tabIndex={-1} aria-hidden="true" className="block">
@@ -54,11 +54,11 @@ export function ProjectCard({ project, featured = false }: { project: Project; f
           kind={project.thumbnail}
           id={`thumb-${project.slug}`}
           animated={featured}
-          className={featured ? "aspect-[16/11] lg:aspect-auto lg:h-full lg:min-h-[460px]" : "aspect-[16/10]"}
+          className={featured ? "aspect-[16/11] lg:aspect-auto lg:h-full lg:min-h-[460px]" : wide ? "aspect-[16/11] lg:aspect-auto lg:h-full lg:min-h-[340px]" : "aspect-[16/10]"}
         />
       </Link>
 
-      <div className={`flex flex-1 flex-col ${featured ? "p-6 sm:p-9" : "p-6"}`}>
+      <div className={`flex flex-1 flex-col ${featured || wide ? "p-6 sm:p-9" : "p-6"}`}>
         {featured && <p className="mb-3 text-[13px] font-medium text-signal">Flagship project</p>}
         <h3 className={featured ? "text-[clamp(1.6rem,2.6vw,2.1rem)] font-light leading-tight" : "text-xl font-medium leading-snug"}>
           <Link href={href} className="transition-colors hover:text-sky">
