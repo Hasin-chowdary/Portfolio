@@ -33,7 +33,8 @@
           "ML",
           "Deep Learning",
           "NLP",
-          "LLMs & RAG"
+          "LLMs & RAG",
+          "AI Agents"
         ],
         "primaryButtonLabel": "Explore Projects",
         "showGithubButton": true,
@@ -86,9 +87,19 @@
       "navLabel": "Skills",
       "kicker": "Technical skills",
       "title": "Tools I build with",
-      "lede": "Grouped by where they sit in the stack, from modelling to the services and interfaces around it.",
+      "lede": "Grouped by area, from programming and modelling to deployment and core computer science.",
       "data": {
         "groups": [
+          {
+            "title": "Programming Languages",
+            "icon": "Code2",
+            "wide": true,
+            "items": [
+              "Python",
+              "C++",
+              "SQL"
+            ]
+          },
           {
             "title": "Machine Learning",
             "icon": "BrainCircuit",
@@ -96,66 +107,48 @@
             "items": [
               "Supervised Learning",
               "Unsupervised Learning",
-              "Predictive Modeling",
               "Feature Engineering",
-              "Data Preprocessing",
               "Model Training",
               "Model Evaluation",
-              "Hyperparameter Optimization",
               "Cross-Validation",
+              "Hyperparameter Tuning",
               "Model Optimization",
-              "Statistical Modeling",
-              "Exploratory Data Analysis (EDA)"
+              "Statistical Modelling",
+              "Exploratory Data Analysis"
             ]
           },
           {
-            "title": "Deep Learning",
+            "title": "Deep Learning & AI",
             "icon": "Layers",
             "wide": true,
             "items": [
-              "PyTorch",
-              "TensorFlow",
-              "Keras",
-              "Artificial Neural Networks (ANN)",
-              "Convolutional Neural Networks (CNN)",
-              "Recurrent Neural Networks (RNN)",
-              "Long Short-Term Memory (LSTM)",
-              "Gated Recurrent Units (GRU)",
-              "Generative Adversarial Networks (GAN)",
-              "Graph Neural Networks (GNN)",
-              "Deep Belief Networks (DBN)",
-              "Autoencoders",
-              "Transfer Learning",
-              "Encoder-Decoder Models",
-              "Attention Mechanisms"
-            ]
-          },
-          {
-            "title": "AI & NLP",
-            "icon": "MessageSquareText",
-            "wide": false,
-            "items": [
+              "Neural Networks",
+              "CNNs",
+              "RNNs",
+              "LSTMs",
+              "GRUs",
+              "GANs",
+              "GNNs",
               "NLP",
-              "Transformers",
-              "LLM Fundamentals",
-              "RAG",
-              "LangChain"
+              "Transformer Architecture",
+              "Encoder-Decoder Models"
             ]
           },
           {
-            "title": "Programming",
-            "icon": "Code2",
-            "wide": false,
+            "title": "Generative AI",
+            "icon": "MessageSquareText",
+            "wide": true,
             "items": [
-              "Python",
-              "C++",
-              "C",
-              "Java",
-              "SQL"
+              "LLM Fundamentals",
+              "Prompt Engineering",
+              "Embeddings",
+              "Retrieval-Augmented Generation (RAG)",
+              "AI Agents",
+              "Fine-tuning Fundamentals"
             ]
           },
           {
-            "title": "Data Libraries",
+            "title": "Frameworks & Libraries",
             "icon": "Database",
             "wide": true,
             "items": [
@@ -166,37 +159,45 @@
               "Scikit-learn",
               "TensorFlow",
               "Keras",
-              "PyTorch"
+              "PyTorch",
+              "LangChain",
+              "LangGraph (Basics)"
             ]
           },
           {
-            "title": "Cloud",
+            "title": "MLOps & Deployment",
+            "icon": "Wrench",
+            "wide": true,
+            "items": [
+              "MLflow",
+              "Evidently AI",
+              "FastAPI",
+              "Model Deployment"
+            ]
+          },
+          {
+            "title": "Cloud & Tools",
             "icon": "Cloud",
             "wide": true,
             "items": [
-              "Amazon Web Services (AWS)",
-              "Google Cloud Platform (GCP, BigQuery)"
-            ]
-          },
-          {
-            "title": "Tools",
-            "icon": "Wrench",
-            "wide": false,
-            "items": [
+              "AWS",
+              "GCP",
               "Git",
               "GitHub",
-              "VS Code",
-              "Jupyter Notebook"
+              "Jupyter Notebook",
+              "Google Colab"
             ]
           },
           {
-            "title": "Web",
-            "icon": "Globe",
-            "wide": false,
+            "title": "Core Computer Science",
+            "icon": "Cpu",
+            "wide": true,
             "items": [
-              "HTML",
-              "CSS",
-              "JavaScript"
+              "Data Structures & Algorithms",
+              "Object-Oriented Programming (OOP)",
+              "DBMS",
+              "Operating Systems",
+              "Computer Networks"
             ]
           }
         ]
@@ -602,82 +603,6 @@
             "pipeline": [],
             "linkNote": "",
             "screenshots": []
-          },
-          {
-            "slug": "bvrit-gym-management-portal",
-            "title": "BVRIT Gym Management Portal",
-            "shortTitle": "Gym Management Portal",
-            "tagline": "Booking and fitness portal for a campus gym",
-            "description": "A gym management portal with student and admin roles, slot booking with capacity-based scheduling, and fitness content backed by Supabase.",
-            "thumbnail": "schedule",
-            "metrics": [
-              {
-                "value": "2",
-                "label": "roles: student and admin"
-              },
-              {
-                "value": "Supabase",
-                "label": "auth and storage"
-              }
-            ],
-            "details": [
-              "Student and admin authentication.",
-              "Registration, slot booking, cancellation and capacity-based scheduling.",
-              "Supabase for authentication and persistent data storage.",
-              "Announcements, workout tutorials, personalised diet plans and calorie tracking."
-            ],
-            "tech": [
-              "HTML",
-              "CSS",
-              "JavaScript",
-              "React.js",
-              "Supabase"
-            ],
-            "links": {
-              "github": "https://github.com/Hasin-chowdary/bvrit-gym-buddy",
-              "demo": "https://bvrit-gym.netlify.app/",
-              "notebooks": []
-            },
-            "featured": false,
-            "pipeline": [],
-            "linkNote": "",
-            "screenshots": [
-              {
-                "src": "/projects/gym/dashboard.jpg",
-                "caption": "Student dashboard with gym session booking and calendar",
-                "alt": "BVRIT Sports Hub dashboard showing a welcome message, the college ID reminder, shortcuts for gym, indoor and outdoor sports, the session booking form and a calendar"
-              },
-              {
-                "src": "/projects/gym/slot-booking.jpg",
-                "caption": "Slot booking with live capacity and session timing rules",
-                "alt": "Book a Session panel with morning and evening sessions, a slots-filled bar at 0 of 8, and a message that today’s morning slots have already started"
-              },
-              {
-                "src": "/projects/gym/menu.jpg",
-                "caption": "Side menu linking every section of the portal",
-                "alt": "Open side menu listing Indoor Sports Entry, Outdoor Sports Equipment, Announcements, My Profile, Workout Schedule, Hostel Quick Diet, Protein and Supplements, Body Coolants and Safety Precautions"
-              },
-              {
-                "src": "/projects/gym/indoor-sports.jpg",
-                "caption": "Indoor sports entry and exit logging",
-                "alt": "Indoor Sports Entry page where a student picks carrom, chess, badminton or table tennis and marks entry, with timing 10 AM to 4 PM IST"
-              },
-              {
-                "src": "/projects/gym/workout-schedule.jpg",
-                "caption": "Weekly workout schedule with tutorial videos",
-                "alt": "Weekly Workout Schedule with cards for Monday chest day, Tuesday back day and Wednesday leg day, each with a play button for a tutorial video"
-              },
-              {
-                "src": "/projects/gym/hostel-diet.jpg",
-                "caption": "AI hostel diet planner with daily calorie and protein tracking",
-                "alt": "Hostel Quick Diet page with goal, diet and budget options, a custom request box, a Generate AI Hostel Plan button, an add-your-own-dish estimator and daily calorie and protein progress bars"
-              },
-              {
-                "src": "/projects/gym/supplements.jpg",
-                "caption": "AI nutrition search and trusted supplement stores",
-                "alt": "Protein and Supplements page with an AI nutrition search box and a list of Indian supplement websites"
-              }
-            ]
           }
         ]
       }
@@ -762,6 +687,18 @@
               {
                 "src": "/certificates/oracle-agentic-ai-foundations.jpg",
                 "caption": "Oracle Certified Foundations Associate, December 7, 2026"
+              }
+            ],
+            "verifyUrl": ""
+          },
+          {
+            "name": "Oracle Cloud Infrastructure Certified AI Foundations Associate",
+            "issuer": "Oracle University",
+            "date": "Dec 2026 · valid until Dec 2028",
+            "proof": [
+              {
+                "src": "/certificates/oracle-oci-ai-foundations.jpg",
+                "caption": "Oracle Certified Foundations Associate, December 17, 2026"
               }
             ],
             "verifyUrl": ""

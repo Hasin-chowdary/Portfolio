@@ -41,6 +41,7 @@ const skillIconOptions = [
   { value: "Code2", label: "Code brackets (programming)" },
   { value: "Database", label: "Database (data)" },
   { value: "Cloud", label: "Cloud" },
+  { value: "Cpu", label: "Chip (computer science)" },
   { value: "Wrench", label: "Wrench (tools)" },
   { value: "Globe", label: "Globe (web)" },
 ];

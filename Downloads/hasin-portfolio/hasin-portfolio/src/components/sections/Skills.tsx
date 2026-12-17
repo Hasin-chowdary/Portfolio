@@ -1,5 +1,5 @@
 import type { LucideIcon } from "lucide-react";
-import { BrainCircuit, Cloud, Code2, Database, Globe, Layers, MessageSquareText, Wrench } from "lucide-react";
+import { BrainCircuit, Cloud, Code2, Cpu, Database, Globe, Layers, MessageSquareText, Wrench } from "lucide-react";
 import type { SkillsData } from "@/lib/siteTypes";
 import type { SectionShell } from "./types";
 
@@ -7,6 +7,7 @@ export const skillIcons: Record<string, LucideIcon> = {
   BrainCircuit,
   Cloud,
   Code2,
+  Cpu,
   Database,
   Globe,
   Layers,
